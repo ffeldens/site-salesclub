@@ -11,6 +11,7 @@ export type AnalyticsEvent =
   | 'whatsapp_click'
   | 'material_download'
   | 'cta_click'
+  | 'begin_checkout'
 
 type DataLayerObject = Record<string, unknown>
 
@@ -26,6 +27,7 @@ declare global {
 const FB_STANDARD: Partial<Record<AnalyticsEvent, string>> = {
   lead_submit: 'Lead',
   whatsapp_click: 'Contact',
+  begin_checkout: 'InitiateCheckout',
 }
 
 export function track(event: AnalyticsEvent, payload: DataLayerObject = {}): void {

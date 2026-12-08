@@ -66,8 +66,8 @@ const nextConfig = {
       { source: '/imersao-presencial/sales-ai', destination: '/imersoes', permanent: true },
       // 301 das URLs antigas (WordPress): imersões presenciais → /imersoes/*
       { source: '/imersao-presencial/:slug*', destination: '/imersoes/:slug*', permanent: true },
-      // Unificação Universidade + Sales Pro (Sales Pro é um programa da Universidade)
-      { source: '/universidade/sales-pro', destination: '/universidade#sales-pro', permanent: true },
+      // Sales Pro tem página de venda própria (/sales-pro); a seção na Universidade continua
+      { source: '/universidade/sales-pro', destination: '/sales-pro', permanent: true },
       // TODO(Fase 5): demais URLs antigas do WordPress conforme a lista do Felipe.
     ]
   },

@@ -5,7 +5,7 @@ import { siteConfig } from '@/lib/site'
 import { PageShell } from '@/components/PageShell'
 import { JsonLd, breadcrumbJsonLd } from '@/components/JsonLd'
 import { Section } from '@/components/ui/Section'
-import { Button } from '@/components/ui/Button'
+import { BuyButton } from './BuyButton'
 
 const BUY_URL = 'https://pay.hub.la/27guXKAP0yW9G4gyxBkZ'
 
@@ -157,9 +157,9 @@ export default function SalesProPage() {
               </span>
             ))}
           </div>
-          <Button href={BUY_URL} size="lg" className="max-sm:w-full">
+          <BuyButton href={BUY_URL} size="lg" className="max-sm:w-full">
             Quero minha vaga
-          </Button>
+          </BuyButton>
           <p className="mt-5 text-[15px] text-paper/80">12x de R$ 199,17 sem juros</p>
         </div>
       </section>
@@ -325,9 +325,9 @@ export default function SalesProPage() {
               R$ 199,17
             </strong>
             <p className="mb-5 text-paper/80">sem juros, ou R$ 2.390 à vista</p>
-            <Button href={BUY_URL} size="lg" className="w-full">
+            <BuyButton href={BUY_URL} size="lg" className="w-full">
               Quero minha vaga
-            </Button>
+            </BuyButton>
             <small className="mt-3.5 block text-paper/50">
               Pagamento único pelo ano inteiro, sem taxa de matrícula.
             </small>
@@ -353,9 +353,9 @@ export default function SalesProPage() {
       <Section>
         <div className="text-center">
           <h2 className="mb-7 font-display text-display text-paper">Pronto para virar referência em vendas?</h2>
-          <Button href={BUY_URL} size="lg">
+          <BuyButton href={BUY_URL} size="lg">
             Quero minha vaga
-          </Button>
+          </BuyButton>
           <p className="mt-5 text-[15px] text-paper/80">
             Vai treinar um time?{' '}
             <a href="/universidade" className="underline">
