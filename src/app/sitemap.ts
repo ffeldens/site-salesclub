@@ -21,6 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/sales-club-pelo-brasil',
     '/destino-futuro',
     '/universidade',
+    '/sales-pro',
     '/metodo',
     '/podcast',
     '/conteudo',

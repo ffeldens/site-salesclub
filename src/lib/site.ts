@@ -67,10 +67,11 @@ export type NavGroup = {
 /** Mega-menu "Soluções" agrupado por categoria (CLAUDE.md §4). */
 export const solutionsMenu: NavGroup[] = [
   {
-    label: 'Imersões',
+    label: 'Programas Educacionais',
     items: [
-      { label: 'Sales Strategy', href: '/imersoes/sales-strategy', description: 'Estratégia comercial' },
-      { label: 'Sales Leadership', href: '/imersoes/sales-leadership', description: 'Liderança de vendas' },
+      { label: 'Imersão Sales Strategy', href: '/imersoes/sales-strategy', description: 'Estratégia comercial' },
+      { label: 'Imersão Sales Leadership', href: '/imersoes/sales-leadership', description: 'Liderança de vendas' },
+      { label: 'Formação Sales Pro', href: '/sales-pro', description: 'Formação online de 12 meses para profissionais de vendas' },
     ],
   },
   {

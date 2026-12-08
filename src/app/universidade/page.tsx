@@ -79,7 +79,7 @@ export default function UniversidadePage() {
         title={u.hero.title}
         subtitle={u.hero.subtitle}
         primaryCta={{ label: 'Estruturar minha universidade', href: '#cta' }}
-        secondaryCta={{ label: 'Conhecer a Formação Sales Pro', href: '#sales-pro' }}
+        secondaryCta={{ label: 'Conhecer a Formação Sales Pro', href: '/sales-pro' }}
         loginCta={{ label: 'Já sou aluno? Acessar a plataforma', href: 'https://salesclube.edusense.app/#/' }}
       />
 
