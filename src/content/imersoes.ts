@@ -95,7 +95,7 @@ export const imersoes: Imersao[] = [
     headline: 'Sales Leadership: formando líderes comerciais de alta performance',
     subtitulo:
       'Em 2 dias intensivos você fortalece sua liderança comercial com metodologia e ferramentas práticas para criar rotinas de gestão consistentes, ganhar previsibilidade de receita e alinhar pessoas, processos e indicadores.',
-    data: '3 e 4 de dezembro',
+    data: 'Próxima turma em fevereiro de 2027 · datas em breve',
     local: SALES_VILLAGE,
     formato: 'Presencial · 20 horas',
     resumo:

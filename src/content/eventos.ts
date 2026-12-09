@@ -77,13 +77,6 @@ export const salesClubPeloBrasil = {
   // TODO(conteúdo): atualizar a agenda mensalmente.
   proximasEdicoes: [
     {
-      cidade: 'Londrina',
-      uf: 'PR',
-      data: '18 de novembro',
-      status: 'Inscrições abertas',
-      inscricaoUrl: 'https://lp.salesclub.com.br/sales-club-pelo-brasil-cafe/londrina-pr',
-    },
-    {
       cidade: 'Belo Horizonte',
       uf: 'MG',
       data: '07 a 11 de dezembro',
@@ -95,6 +88,7 @@ export const salesClubPeloBrasil = {
     { cidade: 'Boa Vista', uf: 'RR', data: '1º trimestre de 2027', status: 'Em breve' },
   ] as Edicao[],
   ultimasEdicoes: [
+    { cidade: 'Londrina', uf: 'PR', data: '18 de novembro' },
     { cidade: 'São Luís', uf: 'MA', data: '4 de setembro', local: 'Profissionalle Hotel' },
     { cidade: 'Teresina', uf: 'PI', data: '2 de setembro', local: 'Restaurante Santa Grelha' },
     { cidade: 'Belém', uf: 'PA', data: '26 de agosto', local: 'Tio Armênio' },
