@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, organizationRef } from '@/lib/seo'
 import { siteConfig } from '@/lib/site'
 import { PageShell } from '@/components/PageShell'
 import { JsonLd, breadcrumbJsonLd } from '@/components/JsonLd'
@@ -83,7 +83,7 @@ export default function DestinoFuturoPage() {
           endDate: '2027-03-22',
           eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
           location: { '@type': 'Place', name: 'Austin, Texas', address: 'Austin, TX, US' },
-          organizer: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+          organizer: organizationRef,
           offers: {
             '@type': 'Offer',
             price: '7800',

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, organizationRef } from '@/lib/seo'
 import { siteConfig } from '@/lib/site'
 import { PageShell } from '@/components/PageShell'
 import { JsonLd, breadcrumbJsonLd } from '@/components/JsonLd'
@@ -53,7 +53,7 @@ export default function EliteAdvisorPage() {
           description:
             'Conselheiro dedicado por 12 meses: 12 sessões individuais mensais, 6 mentorias com especialistas e conexões de alto valor.',
           url: `${siteConfig.url}/sales-advisory`,
-          provider: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+          provider: organizationRef,
           areaServed: 'BR',
         }}
       />

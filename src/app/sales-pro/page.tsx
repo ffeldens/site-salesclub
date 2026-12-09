@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, organizationRef } from '@/lib/seo'
 import { siteConfig } from '@/lib/site'
 import { PageShell } from '@/components/PageShell'
 import { JsonLd, breadcrumbJsonLd } from '@/components/JsonLd'
@@ -128,7 +128,7 @@ export default function SalesProPage() {
           name: 'Formação Sales Pro',
           description: 'Formação online de 12 meses para profissionais de vendas.',
           url: `${siteConfig.url}/sales-pro`,
-          provider: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+          provider: organizationRef,
           offers: {
             '@type': 'Offer',
             price: '2390',

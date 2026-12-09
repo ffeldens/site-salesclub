@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, organizationRef } from '@/lib/seo'
 import { siteConfig } from '@/lib/site'
 import { PageShell } from '@/components/PageShell'
 import { JsonLd, breadcrumbJsonLd } from '@/components/JsonLd'
@@ -47,7 +47,7 @@ export default function SalesClubPeloBrasilPage() {
               name: e.local ?? `${e.cidade}/${e.uf}`,
               address: `${e.cidade}, ${e.uf}, BR`,
             },
-            organizer: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+            organizer: organizationRef,
             url,
           }}
         />

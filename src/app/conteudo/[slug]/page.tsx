@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, organizationRef } from '@/lib/seo'
 import { siteConfig } from '@/lib/site'
 import { PageShell } from '@/components/PageShell'
 import { JsonLd, breadcrumbJsonLd } from '@/components/JsonLd'
@@ -45,7 +45,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     datePublished: p.dataPublicacao,
     dateModified: p.dataAtualizacao,
     author: { '@type': 'Organization', name: p.autor },
-    publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+    publisher: organizationRef,
     mainEntityOfPage: url,
     url,
   }

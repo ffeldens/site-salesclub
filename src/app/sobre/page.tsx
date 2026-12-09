@@ -9,7 +9,6 @@ import { AnswerBlock } from '@/components/blocks/AnswerBlock'
 import { CTASection } from '@/components/blocks/CTASection'
 import { LivroAutoridade } from '@/components/blocks/LivroAutoridade'
 import { FAQ } from '@/components/blocks/FAQ'
-import { JsonLd } from '@/components/JsonLd'
 import { siteConfig } from '@/lib/site'
 import { getMentores, getStats } from '@/lib/content'
 
@@ -88,36 +87,6 @@ export default function SobrePage() {
               'A sede do Sales Club é o Sales Village, na R. Verbo Divino, 2001, em São Paulo/SP — espaço próprio para imersões, eventos corporativos e gravação de podcast.',
           },
         ]}
-      />
-
-      <JsonLd
-        data={{
-          '@context': 'https://schema.org',
-          '@type': 'Organization',
-          name: siteConfig.name,
-          legalName: siteConfig.legalName,
-          url: siteConfig.url,
-          slogan: siteConfig.tagline,
-          description: siteConfig.description,
-          areaServed: 'BR',
-          knowsAbout: [
-            'Treinamento de vendas',
-            'Educação corporativa em vendas',
-            'Previsibilidade em vendas',
-            'Máquina de vendas',
-            'Liderança comercial',
-            'Método DREG',
-          ],
-          sameAs: [siteConfig.social.instagram, siteConfig.social.linkedin, siteConfig.social.youtube].filter(Boolean),
-          address: {
-            '@type': 'PostalAddress',
-            streetAddress: 'R. Verbo Divino, 2001, 17º andar, Torre A',
-            addressLocality: 'São Paulo',
-            addressRegion: 'SP',
-            postalCode: '04719-002',
-            addressCountry: 'BR',
-          },
-        }}
       />
 
       <CTASection

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, organizationRef } from '@/lib/seo'
 import { siteConfig } from '@/lib/site'
 import { PageShell } from '@/components/PageShell'
 import { JsonLd, breadcrumbJsonLd } from '@/components/JsonLd'
@@ -55,7 +55,7 @@ export default function UniversidadePage() {
           serviceType: 'Plataforma de treinamento de vendas corporativo (white-label)',
           description: u.resumo,
           url: `${siteConfig.url}/universidade`,
-          provider: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+          provider: organizationRef,
           areaServed: 'BR',
           audience: { '@type': 'BusinessAudience', name: 'Empresas B2B com operação comercial' },
         }}
@@ -67,7 +67,7 @@ export default function UniversidadePage() {
             '@type': 'Course',
             name: salesPro.titulo,
             description: salesPro.resumo,
-            provider: { '@type': 'Organization', name: siteConfig.name, sameAs: siteConfig.url },
+            provider: organizationRef,
             url: `${siteConfig.url}/universidade#sales-pro`,
             hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: 'P12M' },
           }}

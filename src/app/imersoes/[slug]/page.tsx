@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, organizationRef } from '@/lib/seo'
 import { siteConfig } from '@/lib/site'
 import { PageShell } from '@/components/PageShell'
 import { JsonLd, breadcrumbJsonLd } from '@/components/JsonLd'
@@ -49,7 +49,7 @@ export default async function ImersaoPage({ params }: { params: Promise<{ slug: 
     '@type': 'Course',
     name: im.titulo,
     description: im.resumo,
-    provider: { '@type': 'Organization', name: siteConfig.name, sameAs: siteConfig.url },
+    provider: organizationRef,
     url,
     hasCourseInstance: {
       '@type': 'CourseInstance',
