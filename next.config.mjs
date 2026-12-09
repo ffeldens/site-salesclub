@@ -20,6 +20,25 @@ const nextConfig = {
   // Headers de segurança (RNF §11 do PRD)
   async headers() {
     return [
+      // Descoberta para agentes/LLMs (llms.txt, espelho Markdown, catálogo e skill)
+      {
+        source: '/',
+        headers: [
+          {
+            key: 'Link',
+            value: [
+              '</llms.txt>; rel="describedby"; type="text/markdown"',
+              '</md/index.md>; rel="alternate"; type="text/markdown"',
+              '</.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/json"',
+              '</.well-known/agent-skills/index.json>; rel="describedby"; type="application/json"',
+            ].join(', '),
+          },
+        ],
+      },
+      {
+        source: '/.well-known/:path*',
+        headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }],
+      },
       {
         source: '/:path*',
         headers: [
@@ -37,6 +56,13 @@ const nextConfig = {
   },
   // Redirects 301 das URLs antigas (Fase 5 — placeholder; preencher na migração).
   // Ver docs/PRD.md §4 e CLAUDE.md §4 "Migração".
+  // /_md/... (padrão da referência) -> /md/... (pasta com prefixo _ não vira rota no App Router)
+  async rewrites() {
+    return [
+      { source: '/_md/index.md', destination: '/md/index.md' },
+      { source: '/_md/:path*/index.md', destination: '/md/:path*.md' },
+    ]
+  },
   async redirects() {
     return [
       // Canônico: www → apex (salesclub.com.br). Evita conteúdo duplicado.

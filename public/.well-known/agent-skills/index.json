@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "sales-club",
+      "type": "skill-md",
+      "description": "Navegar o site do Sales Club (salesclub.com.br), ecossistema de vendas B2B, para responder sobre programas educacionais, serviços, treinamento de times, eventos, mentores e conteúdo de gestão comercial, e encaminhar o contato com um especialista.",
+      "url": "/.well-known/agent-skills/sales-club/SKILL.md",
+      "digest": "sha256:6be936ad0d23c6a16d80f3ed6138fa37cf1a92bc2bbc7cc410f3c94b5b27edfc"
+    }
+  ]
+}

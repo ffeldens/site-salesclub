@@ -1,0 +1,62 @@
+{
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "Sales Club",
+    "identifier": "salesclub.com.br",
+    "url": "https://salesclub.com.br"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:salesclub.com.br:content:llms-txt",
+      "displayName": "Sales Club: índice para IA (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://salesclub.com.br/llms.txt",
+      "description": "Resumo do Sales Club e links para programas educacionais, serviços, comunidade, eventos, conteúdo e contato.",
+      "representativeQueries": [
+        "o que é o Sales Club",
+        "imersões de vendas presenciais em São Paulo",
+        "como estruturar a área comercial de uma empresa B2B"
+      ]
+    },
+    {
+      "identifier": "urn:air:salesclub.com.br:content:llms-full-txt",
+      "displayName": "Sales Club: conteúdo essencial das páginas (llms-full.txt)",
+      "type": "text/markdown",
+      "url": "https://salesclub.com.br/llms-full.txt",
+      "description": "Versão completa do índice, com o conteúdo essencial de cada página.",
+      "representativeQueries": [
+        "quais programas educacionais o Sales Club oferece",
+        "o que é a Máquina de Vendas do Sales Club",
+        "o que é o método DREG"
+      ]
+    },
+    {
+      "identifier": "urn:air:salesclub.com.br:content:markdown-mirrors",
+      "displayName": "Sales Club: espelhos em Markdown das páginas (/md)",
+      "type": "text/markdown",
+      "url": "https://salesclub.com.br/md/index.md",
+      "description": "Cada página principal tem uma versão em Markdown em /md/<rota>.md (home em /md/index.md), gerada do mesmo conteúdo publicado no site.",
+      "representativeQueries": [
+        "Imersão Sales Strategy do Sales Club",
+        "Formação Sales Pro",
+        "ELITE Advisor Sales Club"
+      ]
+    },
+    {
+      "identifier": "urn:air:salesclub.com.br:skill:sales-club",
+      "displayName": "Sales Club: skill para agentes",
+      "type": "text/markdown",
+      "url": "https://salesclub.com.br/.well-known/agent-skills/sales-club/SKILL.md",
+      "description": "Navegar o site do Sales Club (salesclub.com.br), ecossistema de vendas B2B, para responder sobre programas educacionais, serviços, treinamento de times, eventos, mentores e conteúdo de gestão comercial, e encaminhar o contato com um especialista.",
+      "capabilities": [
+        "navegar-site",
+        "encaminhar-contato"
+      ],
+      "representativeQueries": [
+        "falar com um especialista do Sales Club",
+        "próximas turmas e eventos do Sales Club",
+        "treinamento de vendas para o meu time"
+      ]
+    }
+  ]
+}
