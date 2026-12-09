@@ -28,8 +28,11 @@ export function Ecossistema() {
                 const inner = (
                   <>
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-                    {item.label}
-                    {isExternal && <span aria-hidden> ↗</span>}
+                    <span>
+                      {item.label}
+                      {isExternal && <span aria-hidden> ↗</span>}
+                      {item.rotulo && <span className="mt-0.5 block text-xs text-mute">{item.rotulo}</span>}
+                    </span>
                   </>
                 )
                 return (

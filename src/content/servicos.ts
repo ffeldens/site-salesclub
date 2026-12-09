@@ -29,6 +29,20 @@ export type Servico = {
   ctaHref?: string
   /** Etapa DREG ('ciclo' = percorre as quatro etapas). */
   dreg?: string
+  /** Frase de categoria exibida logo após o resumo (também no JSON-LD do serviço). */
+  categoriaFrase?: string
+  /** Blocos narrativos opcionais (página da Máquina de Vendas). */
+  sinais?: BlocoLista & { fecho: string }
+  custoOculto?: BlocoLista
+  improvisoXEstrutura?: { titulo: string; abertura: string; linhas: [string, string][]; fecho: string }
+  seisEntregas?: BlocoLista
+  naPratica?: BlocoLista
+}
+
+export type BlocoLista = {
+  titulo: string
+  abertura: string
+  itens: { titulo: string; texto: string }[]
 }
 
 export const servicos: Servico[] = [
@@ -93,14 +107,78 @@ export const servicos: Servico[] = [
       'Empresas com operação rodando (time comercial, base de clientes, produto recorrente) a quem falta método',
       'Negócios que dependem do esforço individual do dono para crescer',
       'Sócios, CEOs, diretores e heads de vendas',
+      'Empresas que já tentaram CRM ou treinamento isolado e não viram o resultado se sustentar, porque faltou processo por trás da ferramenta.',
     ],
     faq: [
       { pergunta: 'Para que tipo de empresa a Máquina de Vendas foi criada?', resposta: 'Para empresas com operação rodando — time comercial (mesmo pequeno), base de clientes e produto vendido de forma recorrente. O que falta é método. Se a empresa já gera receita mas depende de esforço individual para crescer, é esse o cenário que o squad estrutura.' },
       { pergunta: 'Quanto tempo dura o serviço?', resposta: 'São três fases (Diagnóstico; Implementação e Gestão; Operação Assistida). O tempo total varia conforme o tamanho e a complexidade, sempre com prazos realistas definidos no plano de ação da primeira fase.' },
       { pergunta: 'Vou precisar parar o dia a dia da empresa para participar?', resposta: 'Não. O squad tira esse peso. Você participa da reunião de partida, das revisões estratégicas semanais e das decisões importantes, enquanto a execução do dia a dia fica com os três especialistas.' },
       { pergunta: 'E se eu já tiver CRM ou outras ferramentas?', resposta: 'Melhor ainda. Na fase de diagnóstico o squad avalia o que manter, otimizar ou substituir. O objetivo é integrar o que existe ao método, não reinventar.' },
+      { pergunta: 'Já tentei CRM ou treinamento e não funcionou. Dessa vez é diferente?', resposta: 'A causa mais comum é começar pela ferramenta. O trabalho aqui começa pelo processo: primeiro se define quem é o cliente ideal, como a venda acontece e quem faz o quê. Só então o CRM e o treinamento entram, configurados para sustentar esse processo. Sem isso, a ferramenta vira cadastro e o treinamento passa em poucas semanas.' },
       { pergunta: 'O que acontece com os materiais depois?', resposta: 'Tudo fica com a empresa: Manual Comercial, roteiros, painéis, fluxogramas, Universidade Interna e documentação, em formato editável. A independência da operação é objetivo central.' },
+      { pergunta: 'O que acontece depois que o projeto termina?', resposta: 'A documentação completa, os materiais editáveis, os painéis e os rituais de gestão ficam com a empresa, e o seu time já opera com eles. A ideia é que a operação rode sem depender do squad. Se fizer sentido ter acompanhamento depois, isso se combina com o time do Sales Club, caso a caso.' },
     ],
+    categoriaFrase:
+      'A Máquina de Vendas é uma consultoria em estruturação comercial: um squad dedicado desenha e implanta, junto com a sua empresa, o processo que sustenta a receita sem depender do improviso de ninguém. Vender não é talento. É processo.',
+    sinais: {
+      titulo: 'Você reconhece sua operação aqui?',
+      abertura:
+        'Operação que não cresce costuma ter problema de estrutura, não de mercado. Se você se vê em dois ou mais sinais abaixo, o improviso já está custando receita e tempo.',
+      itens: [
+        { titulo: 'A receita depende de uma ou duas pessoas.', texto: 'Quando um vendedor-chave sai, o resultado cai junto.' },
+        { titulo: 'Cada vendedor vende de um jeito.', texto: 'Não há processo escrito, então nada se repete nem se ensina.' },
+        { titulo: 'O vendedor novo demora para render.', texto: 'O método não é transmitido, e a entrada de cada pessoa vira tentativa e erro.' },
+        { titulo: 'A receita do mês é surpresa.', texto: 'Sem previsibilidade, não dá para planejar contratação, caixa nem meta.' },
+        { titulo: 'O dono ainda está vendendo.', texto: 'O sócio ou o CEO virou o gargalo da própria operação.' },
+      ],
+      fecho: 'Se isso descreve a sua empresa, o problema não é falta de esforço. É falta de estrutura.',
+    },
+    custoOculto: {
+      titulo: 'O custo oculto da operação desorganizada',
+      abertura: 'O improviso não aparece como linha no balanço. Ele aparece em quatro lugares.',
+      itens: [
+        { titulo: 'Você fica refém dos melhores vendedores.', texto: 'Se o conhecimento está na cabeça deles e não no processo, a saída de um talento derruba o resultado.' },
+        { titulo: 'A margem some.', texto: 'Sem acompanhar custo de aquisição e valor do cliente, o investimento comercial vai para o lugar errado e a negociação vira concessão.' },
+        { titulo: 'O time perde motivação.', texto: 'Sem método claro nem trilha de crescimento, os melhores profissionais procuram outro lugar.' },
+        { titulo: 'O líder fica preso.', texto: 'Quem deveria cuidar de estratégia passa o dia fechando e salvando conta.' },
+      ],
+    },
+    improvisoXEstrutura: {
+      titulo: 'O que muda quando a venda deixa de ser improviso',
+      abertura: 'Empresa estruturada vende com processo, não com herói. A diferença aparece em seis pontos.',
+      linhas: [
+        ['Cada vendedor com o seu método', 'Processo escrito, usado por todos'],
+        ['Resultado preso a pessoas específicas', 'Time que funciona sem depender de talentos individuais'],
+        ['Venda esporádica', 'Receita previsível'],
+        ['Gestão no palpite', 'Decisão guiada por dados'],
+        ['CRM vazio ou desatualizado', 'CRM em uso, com funil claro'],
+        ['Liderança presa à operação', 'Liderança focada em estratégia'],
+      ],
+      fecho: 'Vender não é talento. É processo.',
+    },
+    seisEntregas: {
+      titulo: 'Seis entregas que ficam na sua operação',
+      abertura:
+        'O resultado do projeto não é um relatório. É a operação funcionando e documentada, com material editável que pertence à empresa.',
+      itens: [
+        { titulo: 'Funil de vendas desenhado para a sua realidade.', texto: 'Etapas, critérios de passagem e responsáveis, feitos sobre o seu mercado e não sobre um modelo genérico.' },
+        { titulo: 'Playbook comercial.', texto: 'Scripts, modelos e cadências prontos para o time usar e para o vendedor novo aprender.' },
+        { titulo: 'CRM configurado, com painéis.', texto: 'A ferramenta ajustada ao processo, com painéis que sustentam a decisão do gestor.' },
+        { titulo: 'Onboarding documentado.', texto: 'O caminho do vendedor novo escrito, para a entrada de cada pessoa não depender de improviso.' },
+        { titulo: 'Rituais de gestão.', texto: 'Rotina de acompanhamento do time, com reuniões de equipe e 1:1 estruturados.' },
+        { titulo: 'Documentação completa.', texto: 'Manual Comercial, fluxogramas e demais materiais, em formato editável, que ficam com a empresa.' },
+      ],
+    },
+    naPratica: {
+      titulo: 'Como funciona na prática',
+      abertura: 'Você não precisa parar a operação para estruturar a operação. A execução fica com o squad. A sua parte é decidir.',
+      itens: [
+        { titulo: 'Formato.', texto: 'O squad trabalha junto com a sua empresa, não apenas para ela. A execução é do squad; a sua equipe participa dos pontos em que o conhecimento da casa faz diferença.' },
+        { titulo: 'Sua participação.', texto: 'O dono ou o líder comercial participa da reunião de partida, das revisões semanais e das decisões importantes. O resto do tempo, o time segue vendendo.' },
+        { titulo: 'Ritmo e suporte.', texto: 'Acompanhamento semanal com acesso direto ao squad ao longo das três fases.' },
+        { titulo: 'O que fica com você.', texto: 'Todo o material produzido (manual, roteiros, painéis, fluxogramas, Universidade Interna e documentação) é da empresa, em formato editável.' },
+      ],
+    },
     ctaLabel: 'Quero estruturar minha operação',
     dreg: 'ciclo',
   },

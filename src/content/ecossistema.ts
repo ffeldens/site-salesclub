@@ -7,7 +7,13 @@
 export type EcossistemaPilar = {
   titulo: string
   descricao: string
-  itens: { label: string; href: string; externo?: boolean }[]
+  itens: {
+    label: string
+    href: string
+    externo?: boolean
+    /** Categoria · público · formato, sem datas (ex.: "Programas Educacionais · Para ... · ..."). */
+    rotulo?: string
+  }[]
 }
 
 export const ecossistemaPilares: EcossistemaPilar[] = [
@@ -15,34 +21,81 @@ export const ecossistemaPilares: EcossistemaPilar[] = [
     titulo: 'Aprender',
     descricao: 'Imersões presenciais, formação contínua e encontros pelo país.',
     itens: [
-      { label: 'Imersões (Strategy e Leadership)', href: '/imersoes' },
-      { label: 'Universidade · Sales Pro', href: '/universidade#sales-pro' },
-      { label: 'Sales Club pelo Brasil', href: '/sales-club-pelo-brasil' },
+      {
+        label: 'Imersão Sales Strategy',
+        href: '/imersoes/sales-strategy',
+        rotulo: 'Programas Educacionais · Para sócios, CEOs e diretores · 2 dias presenciais · São Paulo',
+      },
+      {
+        label: 'Imersão Sales Leadership',
+        href: '/imersoes/sales-leadership',
+        rotulo: 'Programas Educacionais · Para gestores e líderes de vendas · 2 dias presenciais · São Paulo',
+      },
+      {
+        label: 'Formação Sales Pro',
+        href: '/sales-pro',
+        rotulo: 'Programas Educacionais · Para profissionais de vendas · 12 meses · Online, individual',
+      },
+      {
+        label: 'Universidade Sales Club',
+        href: '/universidade',
+        rotulo: 'Treinamento de times B2B · Para times de vendas de empresas · Plataforma white-label',
+      },
+      {
+        label: 'Sales Club pelo Brasil',
+        href: '/sales-club-pelo-brasil',
+        rotulo: 'Eventos · Para sócios, fundadores e líderes comerciais · 1 dia, em cidades diferentes',
+      },
     ],
   },
   {
     titulo: 'Implementar',
     descricao: 'Consultoria que estrutura a operação comercial com você.',
     itens: [
-      { label: 'Máquina de Vendas', href: '/servicos/maquina-de-vendas' },
-      { label: 'Diagnóstico Comercial (grátis)', href: '/servicos/diagnostico-comercial' },
-      { label: 'Corporate / Enterprise', href: '/corporate' },
+      {
+        label: 'Máquina de Vendas',
+        href: '/servicos/maquina-de-vendas',
+        rotulo:
+          'Consultoria em estruturação comercial · Para empresas B2B com operação comercial rodando · Implementação com squad dedicado',
+      },
+      {
+        label: 'Diagnóstico Comercial (grátis)',
+        href: '/servicos/diagnostico-comercial',
+        rotulo: 'Ferramenta gratuita · Para gestores, diretores e founders · Online, cerca de 5 minutos',
+      },
+      {
+        label: 'Corporate / Enterprise',
+        href: '/corporate',
+        rotulo: 'Corporate · Para grandes contas · In company, escopo sob medida',
+      },
     ],
   },
   {
     titulo: 'Pertencer',
     descricao: 'Comunidade e conselho para crescer entre pares.',
     itens: [
-      { label: 'ELITE — comunidade de empresários', href: '/elite' },
-      { label: 'ELITE Advisor — conselheiro dedicado', href: '/sales-advisory' },
+      {
+        label: 'ELITE — comunidade de empresários',
+        href: '/elite',
+        rotulo: 'Comunidade · Para empresários · Acesso por aplicação',
+      },
+      {
+        label: 'ELITE Advisor — conselheiro dedicado',
+        href: '/sales-advisory',
+        rotulo: 'Conselho e mentoria · Para alunos da ELITE · Conselho consultivo e mentoria',
+      },
     ],
   },
   {
     titulo: 'Espaço & Conteúdo',
     descricao: 'Sede própria e conteúdo que sustentam a comunidade.',
     itens: [
-      { label: 'Sales Village (eventos e podcast)', href: 'https://salesvillage.com.br/' },
-      { label: 'Podcast & Conteúdo', href: '/podcast' },
+      {
+        label: 'Sales Village (eventos e podcast)',
+        href: 'https://salesvillage.com.br/',
+        rotulo: 'Espaço · De 10 a 150 pessoas · Estrutura e serviço completos',
+      },
+      { label: 'Podcast & Conteúdo', href: '/podcast', rotulo: 'Conteúdo · Episódios e artigos' },
     ],
   },
 ]
