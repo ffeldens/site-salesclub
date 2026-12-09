@@ -4,6 +4,7 @@ import { siteConfig } from '@/lib/site'
 /**
  * robots.txt — LIBERA explicitamente os crawlers de IA (GEO §8B.1).
  * Bloqueia apenas rotas internas (/api, /styleguide).
+ * Sem linhas Content-Signal: a política de uso para treino de IA é decisão do Felipe, não de infra.
  */
 export default function robots(): MetadataRoute.Robots {
   const aiBots = [
@@ -17,6 +18,11 @@ export default function robots(): MetadataRoute.Robots {
     'Bingbot',
     'CCBot',
     'Amazonbot',
+    // Agentes de busca/assistentes (acesso sob demanda do usuário) e Apple Intelligence
+    'Claude-SearchBot',
+    'Claude-User',
+    'Perplexity-User',
+    'Applebot-Extended',
   ]
 
   return {
