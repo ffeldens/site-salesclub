@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, organizationRef } from '@/lib/seo'
 import { siteConfig } from '@/lib/site'
 import { PageShell } from '@/components/PageShell'
 import { JsonLd, breadcrumbJsonLd } from '@/components/JsonLd'
@@ -29,6 +29,33 @@ export default function CorporatePage() {
           { name: 'Início', url: siteConfig.url },
           { name: 'Corporate', url: `${siteConfig.url}/corporate` },
         ])}
+      />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: 'Sales Club Corporate',
+          serviceType: 'Treinamento de vendas corporativo e educação corporativa em vendas',
+          description:
+            'Capacitações in company, palestras, convenções, projetos especiais e mentoria executiva para times comerciais de grandes organizações.',
+          url: `${siteConfig.url}/corporate`,
+          provider: organizationRef,
+          areaServed: 'BR',
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: 'Frentes do Sales Club Corporate',
+            itemListElement: ofertas.map((o) => ({
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: o.titulo,
+                description: o.descricao,
+                url: `${siteConfig.url}/corporate#${o.slug}`,
+                provider: organizationRef,
+              },
+            })),
+          },
+        }}
       />
 
       <HeroInstitucional
