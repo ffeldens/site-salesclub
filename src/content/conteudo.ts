@@ -16,6 +16,7 @@ export type Bloco =
   | { tipo: 'ul'; itens: string[] }
   | { tipo: 'ol'; itens: string[] }
   | { tipo: 'cta'; texto: string; href: string }
+  | { tipo: 'tabela'; cabecalho: string[]; linhas: string[][] }
 
 export type Post = {
   slug: string
@@ -36,6 +37,84 @@ export type Post = {
 }
 
 const seedPosts: Post[] = [
+  {
+    slug: 'consultoria-treinamento-ou-crm-organizar-vendas-b2b',
+    titulo: 'Consultoria, treinamento ou CRM: por onde começar a organizar a área comercial',
+    metaTitle: 'Consultoria, treinamento ou CRM: por onde começar',
+    metaDescription:
+      'Guia para decidir entre treinamento, consultoria e CRM ao organizar vendas B2B. Sintomas, causas e por onde começar em cada caso.',
+    resumo:
+      'Para organizar vendas B2B, comece pelo diagnóstico, não pela ferramenta. Treinamento resolve falta de habilidade, consultoria resolve falta de processo e CRM sustenta um processo que já existe. Comprar CRM antes de definir etapas, critérios e rotina de gestão só automatiza a bagunça.',
+    categoria: 'Estruturação comercial',
+    autor: 'Sales Club',
+    dataPublicacao: '2026-12-10',
+    dataAtualizacao: '2026-12-10',
+    corpo: [
+      { tipo: 'p', texto: 'Quem lidera uma operação de vendas B2B costuma chegar à mesma pergunta: onde investir primeiro? A resposta depende do que está quebrado, e a maioria das empresas compra a solução antes de entender o problema.' },
+      { tipo: 'p', texto: 'Contratam um treinamento porque o time "não fecha". Compram um CRM porque a previsão "não bate". Chamam uma consultoria porque o diretor "não tem tempo". Cada decisão pode estar certa ou errada, e só o diagnóstico diz qual.' },
+      { tipo: 'p', texto: 'Este guia propõe uma ordem: sintoma, causa provável, primeira ação. No fim, um quadro comparativo das três vias e uma nota honesta sobre onde o Sales Club entra.' },
+      { tipo: 'h2', texto: 'Por que tanta empresa investe na ordem errada?' },
+      { tipo: 'p', texto: 'Porque o sintoma aparece no resultado, e a causa mora no processo. Vendedor que perde negócio parece problema de vendedor. Funil que não anda parece problema de ferramenta. Reunião de pipeline que vira cobrança parece problema de disciplina.' },
+      { tipo: 'p', texto: 'Na prática, o que se vê com frequência é uma área comercial que opera sem etapas definidas, sem critério de qualificação e sem uma rotina de gestão. Nesse cenário, qualquer investimento isolado dá resultado parcial. O treinamento esfria, o CRM vira planilha cara e a consultoria vira relatório na gaveta.' },
+      { tipo: 'p', texto: 'A pergunta útil não é "o que comprar?". É "o que, exatamente, não está funcionando?".' },
+      { tipo: 'h2', texto: 'Quais são os sintomas mais comuns e o que costuma estar por trás?' },
+      { tipo: 'p', texto: 'Use a lista abaixo como triagem. Ela não substitui um diagnóstico, mas evita o erro mais caro: tratar a causa errada.' },
+      { tipo: 'p', texto: '**Sintoma 1: o time conhece o processo, mas executa mal.** Há etapas definidas, mas as conversas de descoberta são rasas, a negociação cede desconto cedo e a proposta sai sem entender a dor. A causa provável é habilidade e repertório. Por onde começar: treinamento prático, com simulação e acompanhamento depois, como a [Formação Sales Pro](/sales-pro).' },
+      { tipo: 'p', texto: '**Sintoma 2: cada vendedor vende de um jeito.** Não existe definição única de lead qualificado, de oportunidade ou de próximo passo. Dois vendedores descrevem o mesmo funil com palavras diferentes. A causa provável é ausência de processo. Por onde começar: consultoria de estruturação (como a [Máquina de Vendas](/servicos/maquina-de-vendas)), para desenhar etapas, critérios de entrada e saída e responsabilidades.' },
+      { tipo: 'p', texto: '**Sintoma 3: o líder está sempre apagando incêndio.** Ele não revisa pipeline, não faz acompanhamento individual e decide por intuição. A causa provável é falta de cadência de gestão. Por onde começar: formação de liderança comercial (como a [Imersão Sales Leadership](/imersoes/sales-leadership)) e, junto, a definição da rotina de reuniões e indicadores.' },
+      { tipo: 'p', texto: '**Sintoma 4: não há como saber o que vai fechar.** A previsão depende do humor do vendedor e os números chegam tarde ou divergentes. A causa pode ser processo indefinido (então a ferramenta não resolve) ou processo definido sem registro (então o CRM entra). É preciso separar os dois casos antes de comprar.' },
+      { tipo: 'p', texto: '**Sintoma 5: o time tem processo e disciplina, mas perde tempo com tarefa manual.** Dados em várias planilhas, follow-up esquecido, retrabalho de cadastro. A causa provável é falta de tecnologia de apoio. Por onde começar: CRM e automação, configurados sobre o processo que já existe.' },
+      { tipo: 'p', texto: '**Sintoma 6: resultado depende de uma ou duas pessoas.** Quando elas saem ou se sobrecarregam, a área cai. A causa provável é conhecimento que não está documentado nem institucionalizado. Por onde começar: estruturação do processo e, depois, desenvolvimento do time para operar dentro dele.' },
+      { tipo: 'p', texto: 'Repare que só um dos seis sintomas aponta primeiro para tecnologia. Os outros pedem decisão sobre processo, gestão ou habilidade.' },
+      { tipo: 'h2', texto: 'Treinamento, consultoria ou CRM: qual a diferença na prática?' },
+      {
+        tipo: 'tabela',
+        cabecalho: ['Critério', 'Treinamento', 'Consultoria', 'CRM / tecnologia'],
+        linhas: [
+          ['O que resolve', 'Falta de habilidade e repertório do time', 'Falta de processo, critérios e gestão', 'Falta de registro, visibilidade e automação'],
+          ['Pergunta que responde', '"Nosso time sabe vender assim?"', '"Nossa área está desenhada para vender assim?"', '"Conseguimos enxergar e sustentar o que fazemos?"'],
+          ['Quando faz sentido primeiro', 'O processo existe e é seguido, mas a execução é fraca', 'Não há processo claro, ou cada um faz do seu jeito', 'O processo é estável e o gargalo é operacional'],
+          ['Risco principal', 'O aprendizado esfria sem reforço e sem cobrança da liderança', 'Virar documento que ninguém usa, se não houver implantação', 'Automatizar um processo ruim e gerar dado sem confiança'],
+          ['Depende de', 'Líder que reforça o conteúdo no dia a dia', 'Decisão da liderança e tempo de implantação', 'Processo definido e time disposto a registrar'],
+          ['Sinal de que funcionou', 'Mudança observável em reuniões e propostas', 'Etapas e critérios usados por todos, no mesmo idioma', 'Dados confiáveis alimentando a gestão'],
+        ],
+      },
+      { tipo: 'p', texto: 'Nenhuma das três vias é boa ou ruim em si. Cada uma é a primeira escolha certa em um cenário e uma escolha prematura em outro.' },
+      { tipo: 'h2', texto: 'O CRM resolve a área comercial sozinho?' },
+      { tipo: 'p', texto: 'Não. O CRM é parte do processo, não substituto dele. Ele registra, organiza e dá visibilidade. Não define o que é um lead qualificado, não decide quando uma oportunidade avança e não conduz uma reunião de pipeline.' },
+      { tipo: 'p', texto: 'Quando a empresa compra um CRM sem ter etapas, critérios e rotina de gestão, o time é obrigado a inventar essas regras na hora de configurar a ferramenta. O resultado costuma ser campos demais, preenchimento irregular e dados em que ninguém confia. Aí a conclusão errada aparece: "o CRM não funcionou".' },
+      { tipo: 'p', texto: 'A ordem mais segura é: definir como a área vende, preparar o time e o líder para operar assim e só então configurar a tecnologia para sustentar o que já foi decidido. Em empresas com processo estável, o CRM entra cedo e traz ganho rápido. A regra é olhar para o processo, não para a ferramenta.' },
+      { tipo: 'h2', texto: 'Como decidir por onde começar? Três perguntas de diagnóstico' },
+      { tipo: 'p', texto: 'Antes de contratar qualquer coisa, responda com honestidade:' },
+      { tipo: 'ol', itens: [
+        '**Existe um processo escrito e seguido?** Se cada vendedor conduz o funil do seu jeito, o ponto de partida é estruturação, não treinamento nem ferramenta.',
+        '**O líder tem rotina de gestão?** Se não há reunião de pipeline com critério, acompanhamento individual e indicadores, nenhuma outra via se sustenta no tempo.',
+        '**O time executa o processo com qualidade?** Se o processo existe e é seguido, mas as conversas são fracas, treinamento é a prioridade. Se tudo isso está de pé e o problema é registro e escala, aí sim o CRM.',
+      ] },
+      { tipo: 'p', texto: 'Se a resposta à primeira pergunta for "não", comece por ela. Se for "sim" para as três e o gargalo for operacional, comece pela tecnologia. A maioria das empresas está no meio, e é por isso que a decisão raramente é uma via só.' },
+      { tipo: 'h2', texto: 'Onde o Sales Club se encaixa?' },
+      { tipo: 'p', texto: 'O Sales Club é um ecossistema de vendas B2B que reúne imersões, consultoria, formação, comunidade e tecnologia. A premissa é que as três vias, isoladas, deixam a empresa com parte do problema resolvido, e por isso elas aparecem integradas em um mesmo caminho.' },
+      { tipo: 'p', texto: 'Na prática, isso aparece em formatos diferentes para momentos diferentes:' },
+      { tipo: 'ul', itens: [
+        '[**Imersão Sales Strategy**](/imersoes/sales-strategy): imersão presencial de 2 dias para empresários, CEOs e heads de vendas que querem estruturar funil, processos, indicadores e rotinas de gestão, e sair com um roteiro de 90 dias.',
+        '[**Imersão Sales Leadership**](/imersoes/sales-leadership): imersão presencial de 2 dias (20h) para gestores comerciais que precisam instalar rotinas de gestão (1:1, revisão de funil e forecast), governança por etapa e CRM padronizado.',
+        '[**Formação Sales Pro**](/sales-pro): formação online de 12 meses para profissionais de vendas, aplicada ao funil real de quem estuda.',
+        '[**Máquina de Vendas**](/servicos/maquina-de-vendas): serviço de implementação, com um squad de especialistas que estrutura processos, pessoas, ferramentas e gestão em três fases: diagnóstico, implementação e operação assistida. A tecnologia entra como apoio ao processo.',
+        '[**ELITE**](/elite): comunidade de empresários, com capacitação contínua, mentoria e networking, para manter troca e repertório com outros empresários depois que o trabalho estruturado acontece.',
+      ] },
+      { tipo: 'p', texto: 'Não existe pacote único. O ponto de partida sai de um [diagnóstico comercial](/servicos/diagnostico-comercial), que avalia 8 pilares da operação e aponta onde estão os gargalos, o que ajuda a ver qual dos seis sintomas acima descreve a sua e qual das três vias deve vir primeiro. Pode ser que a resposta seja treinamento, ou CRM, ou outra coisa. O diagnóstico existe justamente para não vender o que a empresa não precisa.' },
+      { tipo: 'p', texto: 'A convicção que orienta o trabalho cabe em uma frase: vendas não é talento. É processo.' },
+      { tipo: 'p', texto: '**Próximo passo:** faça o diagnóstico comercial gratuito do Sales Club. Em cerca de 5 minutos você recebe um score por pilar e recomendações práticas para priorizar.' },
+      { tipo: 'cta', texto: 'Fazer o diagnóstico comercial (5 min)', href: '/servicos/diagnostico-comercial' },
+      { tipo: 'p', texto: 'Se quiser entender também como as inteligências artificiais descrevem a sua empresa quando um comprador pergunta sobre o seu mercado, existe um teste gratuito de visibilidade em IA, como ferramenta complementar. O raciocínio está em [Sua empresa aparece quando o comprador pergunta à IA quem resolve o problema dele?](/conteudo/presenca-online-para-assistentes-e-agentes-de-ia).' },
+      { tipo: 'cta', texto: 'Fazer o teste gratuito de visibilidade em IA', href: 'https://diagnostico.mudacao.com.br/aeo-geo?utm_source=blog&utm_medium=artigo&utm_campaign=aeo-geo' },
+    ],
+    faq: [
+      { pergunta: 'Devo contratar treinamento, consultoria ou CRM primeiro?', resposta: 'Depende do diagnóstico. Se não há processo definido, comece pela consultoria de estruturação. Se o processo existe e é seguido, mas a execução é fraca, comece pelo treinamento. Se processo e execução estão de pé e o gargalo é registro e visibilidade, comece pelo CRM. Na dúvida, o primeiro passo é diagnosticar, não comprar.' },
+      { pergunta: 'Dá para organizar vendas só com um CRM?', resposta: 'Não de forma sustentável. O CRM registra e organiza o que a empresa já decidiu, mas não define etapas, critérios de qualificação nem rotina de gestão. Sem isso, a ferramenta tende a gerar dados inconsistentes e baixa adesão do time. Ele funciona melhor como parte de um processo comercial estruturado.' },
+      { pergunta: 'Qual a diferença entre consultoria e treinamento comercial?', resposta: 'Treinamento desenvolve habilidade: como conduzir uma descoberta, negociar, apresentar proposta. Consultoria estrutura a área: define processo, critérios, papéis, indicadores e rotina de gestão. O treinamento ensina o time a jogar melhor. A consultoria define como o jogo é jogado. Quando o processo não existe, treinar o time sem estruturar a área costuma ter efeito curto.' },
+    ],
+  },
   {
     slug: 'presenca-online-para-assistentes-e-agentes-de-ia',
     titulo: 'Sua empresa aparece quando o comprador pergunta à IA quem resolve o problema dele?',

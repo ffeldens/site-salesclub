@@ -33,6 +33,7 @@
 - [Como estruturar um programa de treinamento de vendas corporativo](https://salesclub.com.br/conteudo/como-estruturar-programa-treinamento-vendas-corporativo): guia em 7 passos (diagnóstico, trilhas por função, prática, certificação, ROI).
 - [Educação corporativa em vendas: o que é e como implementar](https://salesclub.com.br/conteudo/educacao-corporativa-em-vendas): pilares e passo a passo da educação corporativa em vendas.
 - [Sua empresa aparece quando o comprador pergunta à IA quem resolve o problema dele?](https://salesclub.com.br/conteudo/presenca-online-para-assistentes-e-agentes-de-ia): como preparar o site para assistentes e agentes de IA (AEO e GEO), erros comuns e teste gratuito.
+- [Consultoria, treinamento ou CRM: por onde começar a organizar a área comercial](https://salesclub.com.br/conteudo/consultoria-treinamento-ou-crm-organizar-vendas-b2b): guia para decidir entre treinamento, consultoria e CRM em vendas B2B, com sintomas, causas e primeiro passo.
 - [Podcast](https://salesclub.com.br/podcast): podcast do Sales Club (Spotify) e canal no YouTube.
 
 ## Institucional
