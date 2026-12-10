@@ -82,7 +82,7 @@ export const ecossistemaPilares: EcossistemaPilar[] = [
       {
         label: 'ELITE Advisor — conselheiro dedicado',
         href: '/sales-advisory',
-        rotulo: 'Conselho e mentoria · Para alunos da ELITE · Conselho consultivo e mentoria',
+        rotulo: 'Conselho e mentoria · Para alunos membros da nossa Comunidade · Conselho consultivo e mentoria',
       },
     ],
   },
