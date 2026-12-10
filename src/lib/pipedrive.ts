@@ -57,6 +57,7 @@ const PIPELINE_ENV: Record<LeadSource, string | undefined> = {
   diagnostico: process.env.PIPEDRIVE_PIPELINE_DIAGNOSTICO ?? process.env.PIPEDRIVE_PIPELINE_MATERIAIS,
   materiais: process.env.PIPEDRIVE_PIPELINE_MATERIAIS,
   contato: process.env.PIPEDRIVE_PIPELINE_SERVICOS,
+  'aeo-geo': process.env.PIPEDRIVE_PIPELINE_AEO_GEO ?? process.env.PIPEDRIVE_PIPELINE_MATERIAIS,
 }
 
 export type PipedriveResult =
