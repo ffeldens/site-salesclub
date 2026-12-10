@@ -68,6 +68,7 @@ export const LEAD_SOURCES = [
   'materiais',
   'contato',
   'aeo-geo',
+  'aeo-geo-premium',
 ] as const
 
 export type LeadSource = (typeof LEAD_SOURCES)[number]
