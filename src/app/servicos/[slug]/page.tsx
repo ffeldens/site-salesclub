@@ -43,6 +43,10 @@ export default async function ServicoPage({ params }: { params: Promise<{ slug: 
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: s.titulo,
+    serviceType:
+      s.tipo === 'implementacao'
+        ? 'Implementação de operação comercial (consultoria de vendas)'
+        : 'Diagnóstico gratuito de maturidade comercial',
     description: s.categoriaFrase ? `${s.resumo} ${s.categoriaFrase}` : s.resumo,
     provider: organizationRef,
     areaServed: 'BR',

@@ -22,6 +22,10 @@ import { ComoPensamos } from '@/components/blocks/ComoPensamos'
 import { LivroAutoridade } from '@/components/blocks/LivroAutoridade'
 import { YoutubeIcon, SpotifyIcon } from '@/components/ui/icons'
 import { siteConfig } from '@/lib/site'
+import { organizationRef } from '@/lib/seo'
+import { JsonLd } from '@/components/JsonLd'
+import { getImersoes } from '@/content/imersoes'
+import { getServicos } from '@/content/servicos'
 import { formatDate } from '@/lib/format'
 import { getPosts } from '@/content/conteudo'
 import { getVideoDepoimentosFeatured } from '@/content/depoimentos-video'
@@ -32,10 +36,61 @@ import {
   getStats,
 } from '@/lib/content'
 
+/** Catálogo de ofertas (sem preço: a home só marca nome, descrição e URL de cada oferta). */
+function ofertasCatalogJsonLd() {
+  const oferta = (name: string, description: string, path: string) => ({
+    '@type': 'Offer',
+    itemOffered: {
+      '@type': 'Service',
+      name,
+      description,
+      url: `${siteConfig.url}${path}`,
+      provider: organizationRef,
+      areaServed: 'BR',
+    },
+  })
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'OfferCatalog',
+    name: 'Ofertas do Sales Club',
+    url: siteConfig.url,
+    itemListElement: [
+      ...getServicos().map((s) => oferta(s.titulo, s.resumo, `/servicos/${s.slug}`)),
+      ...getImersoes().map((i) => oferta(`Imersão ${i.titulo}`, i.resumo, `/imersoes/${i.slug}`)),
+      oferta(
+        'Formação Sales Pro',
+        'Formação online de 12 meses para profissionais de vendas: método para vender com previsibilidade, aplicado no seu funil real.',
+        '/sales-pro',
+      ),
+      oferta(
+        'Universidade Sales Club',
+        'Plataforma de treinamento de vendas para empresas (white-label) e casa dos programas de formação do Sales Club.',
+        '/universidade',
+      ),
+      oferta(
+        'ELITE — comunidade de empresários',
+        'Comunidade premium de empresários do Sales Club: capacitação, Máquina de Vendas, mentoria e networking qualificado.',
+        '/elite',
+      ),
+      oferta(
+        'ELITE Advisor',
+        'Conselheiro fixo por 12 meses (12 sessões individuais), 6 mentorias com especialistas e conexões de alto valor.',
+        '/sales-advisory',
+      ),
+      oferta(
+        'Sales Club Corporate',
+        'Capacitações in company, palestras, convenções, projetos especiais e mentoria executiva para grandes organizações.',
+        '/corporate',
+      ),
+    ],
+  }
+}
+
 export default async function HomePage() {
   const ultimosPosts = (await getPosts()).slice(0, 2)
   return (
     <>
+      <JsonLd data={ofertasCatalogJsonLd()} />
       <Header />
       <main>
         <HeroInstitucional

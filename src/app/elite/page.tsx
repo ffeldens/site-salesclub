@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, organizationRef } from '@/lib/seo'
 import { PageShell } from '@/components/PageShell'
+import { JsonLd } from '@/components/JsonLd'
 import { Section, SectionHeading } from '@/components/ui/Section'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
@@ -33,6 +34,19 @@ const PILARES = [
 export default function ElitePage() {
   return (
     <PageShell whatsappMessage="Olá! Quero aplicar para a comunidade ELITE do Sales Club.">
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: 'ELITE — comunidade de empresários do Sales Club',
+          serviceType: 'Comunidade de empresários (membership)',
+          description:
+            'Comunidade premium de empresários do Sales Club: capacitação contínua, Máquina de Vendas, mentoria e networking qualificado.',
+          url: `${siteConfig.url}/elite`,
+          provider: organizationRef,
+          areaServed: 'BR',
+        }}
+      />
       {/* Hero ELITE — identidade dourada */}
       <section className="relative overflow-hidden border-b border-elite/20">
         <div
