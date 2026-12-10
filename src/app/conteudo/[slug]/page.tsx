@@ -12,9 +12,21 @@ import { AnswerBlock } from '@/components/blocks/AnswerBlock'
 import { NewsletterForm } from '@/components/blocks/NewsletterForm'
 import { PortableBody } from '@/components/PortableBody'
 import { formatDate } from '@/lib/format'
+import { Button } from '@/components/ui/Button'
 import { getPost, getPosts } from '@/content/conteudo'
 
 export const revalidate = 60
+
+/** Negrito inline simples (**texto**) nos blocos dos seeds. */
+function Inline({ t }: { t: string }) {
+  return (
+    <>
+      {t.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+        i % 2 === 1 ? <strong key={i} className="text-paper">{part}</strong> : part,
+      )}
+    </>
+  )
+}
 
 export async function generateStaticParams() {
   return (await getPosts()).map((p) => ({ slug: p.slug }))
@@ -28,7 +40,7 @@ export async function generateMetadata({
   const { slug } = await params
   const p = await getPost(slug)
   if (!p) return buildMetadata({ title: 'Artigo não encontrado', noindex: true })
-  return buildMetadata({ title: p.titulo, description: p.resumo, path: `/conteudo/${p.slug}` })
+  return buildMetadata({ title: p.metaTitle ?? p.titulo, description: p.metaDescription ?? p.resumo, path: `/conteudo/${p.slug}` })
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -88,15 +100,40 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                       {bloco.texto}
                     </h2>
                   )
-                if (bloco.tipo === 'ul')
+                if (bloco.tipo === 'h3')
                   return (
-                    <ul key={i} className="list-disc space-y-1 pl-5">
-                      {bloco.itens.map((it) => (
-                        <li key={it}>{it}</li>
-                      ))}
-                    </ul>
+                    <h3 key={i} className="font-display text-lg font-semibold text-paper">
+                      {bloco.texto}
+                    </h3>
                   )
-                return <p key={i}>{bloco.texto}</p>
+                if (bloco.tipo === 'ul' || bloco.tipo === 'ol') {
+                  const Tag = bloco.tipo
+                  return (
+                    <Tag
+                      key={i}
+                      className={bloco.tipo === 'ul' ? 'list-disc space-y-1 pl-5' : 'list-decimal space-y-2 pl-5'}
+                    >
+                      {bloco.itens.map((it) => (
+                        <li key={it}>
+                          <Inline t={it} />
+                        </li>
+                      ))}
+                    </Tag>
+                  )
+                }
+                if (bloco.tipo === 'cta')
+                  return (
+                    <p key={i} className="py-2">
+                      <Button href={bloco.href} size="lg">
+                        {bloco.texto}
+                      </Button>
+                    </p>
+                  )
+                return (
+                  <p key={i}>
+                    <Inline t={bloco.texto} />
+                  </p>
+                )
               })
             )}
           </div>
