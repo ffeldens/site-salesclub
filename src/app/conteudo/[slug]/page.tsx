@@ -18,12 +18,35 @@ import { getPost, getPosts } from '@/content/conteudo'
 export const revalidate = 60
 
 /** Negrito inline simples (**texto**) nos blocos dos seeds. */
-function Inline({ t }: { t: string }) {
+function Bold({ t }: { t: string }) {
   return (
     <>
       {t.split(/\*\*(.+?)\*\*/g).map((part, i) =>
         i % 2 === 1 ? <strong key={i} className="text-paper">{part}</strong> : part,
       )}
+    </>
+  )
+}
+
+/** Negrito e links inline ([texto](url)) nos blocos dos seeds. */
+function Inline({ t }: { t: string }) {
+  return (
+    <>
+      {t.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
+        const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+        if (!m) return <Bold key={i} t={part} />
+        const [, label = '', href = ''] = m
+        const cls = 'text-brand-vivid underline underline-offset-2 hover:text-paper'
+        return href.startsWith('/') ? (
+          <Link key={i} href={href} className={cls}>
+            <Bold t={label} />
+          </Link>
+        ) : (
+          <a key={i} href={href} className={cls}>
+            <Bold t={label} />
+          </a>
+        )
+      })}
     </>
   )
 }
@@ -121,6 +144,39 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                     </Tag>
                   )
                 }
+                if (bloco.tipo === 'tabela')
+                  return (
+                    <div key={i} className="overflow-x-auto">
+                      <table className="min-w-[40rem] border-collapse text-left text-sm">
+                        <thead>
+                          <tr>
+                            {bloco.cabecalho.map((c) => (
+                              <th key={c} scope="col" className="border-b border-paper/20 px-3 py-2 font-semibold text-paper">
+                                {c}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {bloco.linhas.map((linha) => (
+                            <tr key={linha[0]} className="align-top">
+                              {linha.map((cel, j) =>
+                                j === 0 ? (
+                                  <th key={j} scope="row" className="border-b border-paper/10 px-3 py-2 font-semibold text-paper">
+                                    {cel}
+                                  </th>
+                                ) : (
+                                  <td key={j} className="border-b border-paper/10 px-3 py-2">
+                                    {cel}
+                                  </td>
+                                ),
+                              )}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )
                 if (bloco.tipo === 'cta')
                   return (
                     <p key={i} className="py-2">
