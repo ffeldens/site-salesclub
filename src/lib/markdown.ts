@@ -128,7 +128,19 @@ function postMd(p: Post): MirrorPage {
   let corpo = ''
   if (p.corpo?.length) {
     corpo = p.corpo
-      .map((b) => (b.tipo === 'h2' ? `## ${b.texto}` : b.tipo === 'ul' ? bullets(b.itens) : b.texto))
+      .map((b) =>
+        b.tipo === 'h2'
+          ? `## ${b.texto}`
+          : b.tipo === 'h3'
+            ? `### ${b.texto}`
+            : b.tipo === 'ul'
+              ? bullets(b.itens)
+              : b.tipo === 'ol'
+                ? b.itens.map((i, n) => `${n + 1}. ${i}`).join('\n')
+                : b.tipo === 'cta'
+                  ? `[${b.texto}](${b.href})`
+                  : b.texto,
+      )
       .join('\n\n')
   } else if (p.body?.length) {
     // Portable text do Sanity: só texto dos blocos (títulos e parágrafos).

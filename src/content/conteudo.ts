@@ -12,12 +12,18 @@ import { sanityClient } from '@/sanity/client'
 export type Bloco =
   | { tipo: 'h2'; texto: string }
   | { tipo: 'p'; texto: string }
+  | { tipo: 'h3'; texto: string }
   | { tipo: 'ul'; itens: string[] }
+  | { tipo: 'ol'; itens: string[] }
+  | { tipo: 'cta'; texto: string; href: string }
 
 export type Post = {
   slug: string
   titulo: string
   resumo: string // answer-first (40–60 palavras)
+  /** Opcional: título/descrição de meta quando diferem do H1/resumo. */
+  metaTitle?: string
+  metaDescription?: string
   categoria: string
   autor: string
   dataPublicacao: string // ISO
@@ -30,6 +36,78 @@ export type Post = {
 }
 
 const seedPosts: Post[] = [
+  {
+    slug: 'presenca-online-para-assistentes-e-agentes-de-ia',
+    titulo: 'Sua empresa aparece quando o comprador pergunta à IA quem resolve o problema dele?',
+    metaTitle: 'Sua empresa aparece quando a IA indica fornecedores?',
+    metaDescription:
+      'O comprador B2B já pergunta ao ChatGPT quem resolve o problema dele. Veja como preparar seu site para as IAs e faça o teste gratuito do Sales Club.',
+    resumo:
+      'Cada vez mais compradores B2B perguntam a assistentes como ChatGPT, Perplexity, Claude e Gemini quem resolve o problema deles e recebem uma lista curta de finalistas. Quem não aparece nessa resposta não entra na rodada de propostas. Veja o que as IAs leem no seu site, os erros mais comuns e como começar.',
+    categoria: 'Marketing e geração de demanda',
+    autor: 'Sales Club',
+    dataPublicacao: '2026-12-10',
+    dataAtualizacao: '2026-12-10',
+    corpo: [
+      { tipo: 'p', texto: 'O diretor comercial de uma indústria precisa trocar de fornecedor de software. Ele não abre o Google. Abre o ChatGPT e escreve: "quais empresas no Brasil resolvem gestão de pipeline para operações de médio porte, e o que diferencia cada uma?". Em segundos, recebe um texto organizado, com três ou quatro nomes e um resumo de cada um.' },
+      { tipo: 'p', texto: 'Sua empresa estava nessa lista? Se não estava, ela não perdeu uma posição no ranking. Ela saiu da conversa antes de começar.' },
+      { tipo: 'p', texto: 'Essa é a mudança de comportamento que muitos negócios B2B ainda não perceberam. Uma parcela crescente dos compradores começa a pesquisa perguntando a assistentes de inteligência artificial, como ChatGPT, Perplexity, Claude e Gemini. E o que a IA responde depende do que ela consegue ler, entender e confiar sobre a sua empresa.' },
+      { tipo: 'h2', texto: 'O que mudou no jeito de o comprador pesquisar?' },
+      { tipo: 'p', texto: 'Antes, o comprador digitava uma palavra-chave, abria dez links e montava a própria opinião. Hoje, ele faz uma pergunta completa e recebe uma resposta pronta. A IA já leu os sites, já comparou as opções e entregou uma síntese.' },
+      { tipo: 'p', texto: 'Na prática, o funil ficou mais estreito no começo. Quem não aparece na síntese não entra na rodada de propostas. E o comprador nem sabe que existiu uma opção melhor, porque ela nunca foi mencionada.' },
+      { tipo: 'p', texto: 'Isso muda a pergunta que a liderança comercial precisa fazer. Não é mais só "estamos bem posicionados no Google?". É "o que as IAs dizem sobre nós quando alguém pergunta quem resolve o problema que a gente resolve?".' },
+      { tipo: 'h2', texto: 'Por que o SEO tradicional não basta?' },
+      { tipo: 'p', texto: 'SEO (Search Engine Optimization) é o conjunto de práticas para aparecer bem nos resultados de buscadores como o Google. Continua importante. Mas ele foi desenhado para uma pessoa que clica em links.' },
+      { tipo: 'p', texto: 'Duas siglas novas entram em cena:' },
+      { tipo: 'ul', itens: [
+        '**AEO (Answer Engine Optimization):** preparar o conteúdo para que mecanismos de resposta, aqueles que entregam a resposta direta em vez de uma lista de links, consigam extrair e citar o que você diz.',
+        '**GEO (Generative Engine Optimization):** preparar a presença da marca para ser lembrada e recomendada por IAs generativas, as que escrevem a resposta com base no que aprenderam e no que pesquisam na hora.',
+      ] },
+      { tipo: 'p', texto: 'Em linguagem de negócio: SEO te ajuda a ser encontrado. AEO e GEO ajudam a ser citado. São jogos parecidos, mas não idênticos. Um site pode ir muito bem no Google e ser praticamente invisível para uma IA.' },
+      { tipo: 'h3', texto: 'O que as IAs realmente leem no seu site?' },
+      { tipo: 'p', texto: 'Cinco pontos concentram a maior parte do problema.' },
+      { tipo: 'p', texto: '**1. A permissão de acesso (robots.txt).** É um arquivo simples, na raiz do site, que diz aos robôs o que podem ou não ler. As IAs têm robôs próprios, com nomes como GPTBot, ClaudeBot e PerplexityBot. Se o arquivo bloqueia esses robôs, a IA não lê o seu site. Ponto.' },
+      { tipo: 'p', texto: '**2. O arquivo llms.txt.** É uma proposta recente de boas práticas: um arquivo em texto simples que resume, para as IAs, quem é a empresa, o que faz e onde estão as páginas mais importantes. Ainda não é uma regra universal, e ninguém deve prometer que ele sozinho coloca você nas respostas. Mas é barato de fazer e ajuda a organizar a sua própria casa.' },
+      { tipo: 'p', texto: '**3. Dados estruturados.** São marcações no código da página que dizem à máquina, sem ambiguidade: "isto é uma empresa, este é o endereço, este é o serviço, esta é a pergunta e esta é a resposta". Para a IA, é a diferença entre adivinhar e saber.' },
+      { tipo: 'p', texto: '**4. Perguntas e respostas diretas.** As IAs são perguntadas em linguagem natural. Páginas que respondem de forma clara a perguntas reais do comprador, como "quanto tempo leva", "para quem serve", "como funciona", são muito mais fáceis de citar.' },
+      { tipo: 'p', texto: '**5. Conteúdo com substância.** Texto genérico, cheio de adjetivo e sem exemplo concreto não dá à IA nada para citar. Quem tem caso, método, critério e opinião própria oferece material que vale a pena repetir.' },
+      { tipo: 'h2', texto: 'O que muda com agentes de IA, e não só assistentes?' },
+      { tipo: 'p', texto: 'Um assistente responde quando você pergunta. Um agente de IA faz o trabalho sozinho: recebe um objetivo, pesquisa em várias fontes, compara alternativas e volta com uma recomendação.' },
+      { tipo: 'p', texto: 'Imagine pedir a um agente: "encontre fornecedores de consultoria comercial no Brasil, compare por método e por clientes atendidos, e me traga uma lista de três para eu chamar para reunião". O agente vai ler sites, cruzar informações e montar uma shortlist, a lista curta de finalistas. Ninguém na sua empresa saberá que essa pesquisa aconteceu.' },
+      { tipo: 'p', texto: 'Isso muda três coisas.' },
+      { tipo: 'p', texto: '**Quem decide é a leitura da máquina.** O agente não se impressiona com design nem com slogan. Ele procura informação clara, consistente e verificável. Se o preço, o público atendido ou o diferencial estão escondidos em PDF, em imagem ou em frases vagas, ele passa para o próximo.' },
+      { tipo: 'p', texto: '**A comparação é automática.** Seu site será lido ao lado do de concorrentes. Quem explica melhor, com mais clareza e mais prova, sai na frente.' },
+      { tipo: 'p', texto: '**A triagem acontece antes do contato.** Quando o lead chega, ele já chega com uma opinião formada por uma IA. Se você nunca entrou na shortlist, o lead simplesmente não existe, e o seu relatório de funil não mostra a perda.' },
+      { tipo: 'h2', texto: 'Quais são os erros mais comuns?' },
+      { tipo: 'p', texto: '**Bloquear os robôs de IA sem saber.** Acontece mais do que se imagina. Uma configuração herdada da agência, um plugin de segurança ou uma regra genérica barra os crawlers, os robôs que varrem a internet. A empresa acha que está protegendo o conteúdo e, na prática, está pedindo para não ser citada. Bloquear pode ser uma decisão legítima, mas precisa ser uma decisão, não um acidente.' },
+      { tipo: 'p', texto: '**Ter um site que não responde nada diretamente.** A home diz "soluções inovadoras para o seu negócio". Mas para quem? Fazendo o quê? Com que resultado? Se um humano precisa de cinco cliques para entender, a IA provavelmente nem tenta.' },
+      { tipo: 'p', texto: '**Conteúdo raso e igual ao dos outros.** Blog com texto genérico sobre "dez dicas de vendas" não diferencia ninguém. A IA tende a citar quem tem ponto de vista específico e exemplos concretos.' },
+      { tipo: 'p', texto: '**Informação inconsistente.** O site diz uma coisa, o LinkedIn diz outra, os diretórios dizem uma terceira. A IA cruza fontes. Quando elas se contradizem, a confiança cai.' },
+      { tipo: 'p', texto: '**Tratar o assunto como tarefa só da TI ou só do marketing.** Presença para IA é, no fundo, clareza de posicionamento: dizer com precisão o que você faz, para quem e com que prova. Isso é decisão da liderança comercial, e a parte técnica vem depois.' },
+      { tipo: 'h2', texto: 'Como começar, na prática?' },
+      { tipo: 'p', texto: 'Sem projeto grandioso. Cinco passos resolvem boa parte do básico.' },
+      { tipo: 'ol', itens: [
+        '**Pergunte às IAs.** Abra ChatGPT, Perplexity, Claude e Gemini e faça as perguntas que o seu comprador faria. Anote quem aparece, como a sua empresa é descrita e o que está errado ou ausente.',
+        '**Cheque a permissão de acesso.** Peça a quem cuida do seu site para abrir o robots.txt e confirmar se os robôs de IA estão liberados ou bloqueados, e se isso foi escolha ou acidente.',
+        '**Escreva as respostas que faltam.** Liste as dez perguntas que mais aparecem nas suas reuniões de venda e responda cada uma em uma página, em linguagem direta, com a resposta logo no começo.',
+        '**Estruture o que já existe.** Dados estruturados, FAQ marcado e um llms.txt organizam o site para as máquinas sem mudar a cara dele para as pessoas.',
+        '**Alinhe a mensagem em todos os lugares.** Site, LinkedIn, diretórios e materiais de venda precisam contar a mesma história sobre o que você faz.',
+      ] },
+      { tipo: 'h2', texto: 'Quer saber como o seu site está hoje?' },
+      { tipo: 'p', texto: 'O Sales Club criou um **teste gratuito** que faz essa primeira leitura por você. Você informa o site e o de um concorrente, e recebe por e-mail, em minutos, uma avaliação técnica preliminar de como cada um está preparado para ser lido pelas IAs, com a comparação lado a lado.' },
+      { tipo: 'cta', texto: 'Faça o teste gratuito agora', href: 'https://diagnostico.mudacao.com.br/aeo-geo?utm_source=blog&utm_medium=artigo&utm_campaign=aeo-geo' },
+      { tipo: 'p', texto: 'É uma avaliação técnica do site, e é bom dizer o que ela não é: não mede o que as IAs efetivamente falam sobre a sua marca. Para isso existe o **relatório completo, pago**, que mede a presença real da marca nas respostas das IAs e compara com até três concorrentes. O teste gratuito mostra se a casa está arrumada. O relatório completo mostra se alguém está te encontrando lá dentro.' },
+      { tipo: 'h2', texto: 'Por que isso é um tema de vendas, e não de tecnologia?' },
+      { tipo: 'p', texto: 'Porque o que está em jogo é a primeira etapa do processo comercial: ser considerado. Se a sua empresa não entra na conversa onde o comprador forma a lista de finalistas, nenhum script de vendas, nenhum SDR e nenhuma proposta bem escrita vão corrigir isso depois.' },
+      { tipo: 'p', texto: 'Ser lido pelas IAs é parte do processo comercial, assim como qualificar lead e conduzir a negociação. E, como todo processo, pode ser medido, corrigido e melhorado.' },
+      { tipo: 'p', texto: 'Vendas não é talento. É processo.' },
+    ],
+    faq: [
+      { pergunta: 'O que é AEO e o que é GEO?', resposta: 'AEO (Answer Engine Optimization) é o trabalho de preparar o conteúdo para que mecanismos que entregam respostas diretas consigam extrair e citar o que a sua empresa diz. GEO (Generative Engine Optimization) é o trabalho de fazer a marca ser lembrada e recomendada por IAs generativas, como ChatGPT, Perplexity, Claude e Gemini. Na prática, os dois buscam o mesmo resultado: sua empresa aparecer, bem descrita, quando alguém pergunta a uma IA quem resolve determinado problema.' },
+      { pergunta: 'Se meu SEO está bom, minha empresa já aparece nas IAs?', resposta: 'Não necessariamente. SEO bom ajuda, porque as IAs também consultam a web. Mas um site pode estar bem posicionado no Google e bloquear os robôs de IA, não ter respostas diretas para as perguntas do comprador ou ter informações inconsistentes com o resto da internet. Os dois trabalhos se complementam, mas um não substitui o outro.' },
+      { pergunta: 'O que o teste gratuito do Sales Club entrega?', resposta: 'É uma avaliação técnica preliminar do seu site, comparada com a de um concorrente que você escolher. Você recebe o resultado por e-mail, em minutos. Ele mostra como o site está preparado para ser lido pelas IAs. Para medir a presença real da marca nas respostas das IAs, existe o relatório completo, pago, que compara a empresa com até três concorrentes.' },
+    ],
+  },
   {
     slug: 'como-estruturar-programa-treinamento-vendas-corporativo',
     titulo: 'Como estruturar um programa de treinamento de vendas corporativo',
