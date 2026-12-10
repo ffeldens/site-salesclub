@@ -58,6 +58,8 @@ const PIPELINE_ENV: Record<LeadSource, string | undefined> = {
   materiais: process.env.PIPEDRIVE_PIPELINE_MATERIAIS,
   contato: process.env.PIPEDRIVE_PIPELINE_SERVICOS,
   'aeo-geo': process.env.PIPEDRIVE_PIPELINE_AEO_GEO ?? process.env.PIPEDRIVE_PIPELINE_MATERIAIS,
+  'aeo-geo-premium':
+    process.env.PIPEDRIVE_PIPELINE_AEO_GEO_PREMIUM ?? process.env.PIPEDRIVE_PIPELINE_AEO_GEO ?? process.env.PIPEDRIVE_PIPELINE_MATERIAIS,
 }
 
 export type PipedriveResult =
