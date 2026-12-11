@@ -69,6 +69,10 @@ export const LEAD_SOURCES = [
   'contato',
   'aeo-geo',
   'aeo-geo-premium',
+  // Variantes por canal de origem (UTM) do aeo-geo; mesmo funil do aeo-geo.
+  'aeo-geo-linkedin',
+  'aeo-geo-instagram',
+  'aeo-geo-blog',
 ] as const
 
 export type LeadSource = (typeof LEAD_SOURCES)[number]
