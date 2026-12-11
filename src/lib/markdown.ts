@@ -136,7 +136,7 @@ function postMd(p: Post): MirrorPage {
             : b.tipo === 'ul'
               ? bullets(b.itens)
               : b.tipo === 'ol'
-                ? b.itens.map((i, n) => `${n + 1}. ${i}`).join('\n')
+                ? b.itens.map((i, n) => `${n + (b.inicio ?? 1)}. ${i}`).join('\n')
                 : b.tipo === 'cta'
                   ? `[${b.texto}](${b.href})`
                   : b.tipo === 'nota'
