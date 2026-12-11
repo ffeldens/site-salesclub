@@ -41,6 +41,11 @@
 - [Sistemas de ensino no teste das IAs: quem o mantenedor encontra quando pergunta qual escolher?](https://salesclub.com.br/conteudo/sistemas-de-ensino-teste-ias-quem-aparece): 92 respostas de 4 IAs, quatro fornecedores anonimizados e o que muda de um motor para outro.
 - [Podcast](https://salesclub.com.br/podcast): podcast do Sales Club (Spotify) e canal no YouTube.
 
+## Cases
+- [Mave](https://salesclub.com.br/cases/mave): implementos rodoviários; Máquina de Vendas trocou a dependência de cerca de 15 representantes por um inside sales próprio, com faturamento +114%.
+- [Vetlog](https://salesclub.com.br/cases/vetlog): distribuição de saúde animal; Máquina de Vendas tirou o inside sales do modo receptivo e, com a Matriz RFV, reativou clientes em 4 meses (inside sales +98%).
+- [Soldiers Nutrition](https://salesclub.com.br/cases/soldiers-nutrition): suplementação e alta performance; crescimento de +1.990% no contexto do ELITE (mentoria e comunidade, não processo comercial).
+
 ## Institucional
 - [Sobre](https://salesclub.com.br/sobre): ecossistema, mentores e manifesto.
 - [Cases](https://salesclub.com.br/cases): resultados e prova social.

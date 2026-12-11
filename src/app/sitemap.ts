@@ -4,6 +4,7 @@ import { getImersoes } from '@/content/imersoes'
 import { getServicos } from '@/content/servicos'
 import { getPosts } from '@/content/conteudo'
 import { getCampanhas } from '@/content/campanhas'
+import { getCases } from '@/content/cases'
 
 /**
  * sitemap.xml. Rotas estáticas + detalhes de imersões/serviços/corporate.
@@ -46,6 +47,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }))
 
+  const caseRoutes = (await getCases()).map((c) => ({
+    url: `${siteConfig.url}/cases/${c.slug}`,
+    lastModified: c.dataAtualizacao,
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }))
+
   return [
     ...[...staticRoutes, ...dynamicRoutes].map((route) => ({
       url: `${siteConfig.url}${route}`,
@@ -53,5 +61,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: route === '' ? 1 : 0.7,
     })),
     ...postRoutes,
+    ...caseRoutes,
   ]
 }

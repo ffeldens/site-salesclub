@@ -12,44 +12,10 @@ import { AnswerBlock } from '@/components/blocks/AnswerBlock'
 import { NewsletterForm } from '@/components/blocks/NewsletterForm'
 import { PortableBody } from '@/components/PortableBody'
 import { formatDate } from '@/lib/format'
-import { Button } from '@/components/ui/Button'
+import { BlocosRenderer } from '@/components/BlocosRenderer'
 import { getPost, getPosts } from '@/content/conteudo'
 
 export const revalidate = 60
-
-/** Negrito inline simples (**texto**) nos blocos dos seeds. */
-function Bold({ t }: { t: string }) {
-  return (
-    <>
-      {t.split(/\*\*(.+?)\*\*/g).map((part, i) =>
-        i % 2 === 1 ? <strong key={i} className="text-paper">{part}</strong> : part,
-      )}
-    </>
-  )
-}
-
-/** Negrito e links inline ([texto](url)) nos blocos dos seeds. */
-function Inline({ t }: { t: string }) {
-  return (
-    <>
-      {t.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
-        const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
-        if (!m) return <Bold key={i} t={part} />
-        const [, label = '', href = ''] = m
-        const cls = 'text-brand-vivid underline underline-offset-2 hover:text-paper'
-        return href.startsWith('/') ? (
-          <Link key={i} href={href} className={cls}>
-            <Bold t={label} />
-          </Link>
-        ) : (
-          <a key={i} href={href} className={cls}>
-            <Bold t={label} />
-          </a>
-        )
-      })}
-    </>
-  )
-}
 
 export async function generateStaticParams() {
   return (await getPosts()).map((p) => ({ slug: p.slug }))
@@ -116,88 +82,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             {p.body && p.body.length > 0 ? (
               <PortableBody value={p.body} />
             ) : (
-              p.corpo?.map((bloco, i) => {
-                if (bloco.tipo === 'h2')
-                  return (
-                    <h2 key={i} className="font-display text-heading text-paper-pure">
-                      {bloco.texto}
-                    </h2>
-                  )
-                if (bloco.tipo === 'h3')
-                  return (
-                    <h3 key={i} className="font-display text-lg font-semibold text-paper">
-                      {bloco.texto}
-                    </h3>
-                  )
-                if (bloco.tipo === 'ul' || bloco.tipo === 'ol') {
-                  const Tag = bloco.tipo
-                  return (
-                    <Tag
-                      key={i}
-                      {...(bloco.tipo === 'ol' && bloco.inicio ? { start: bloco.inicio } : {})}
-                      className={bloco.tipo === 'ul' ? 'list-disc space-y-1 pl-5' : 'list-decimal space-y-2 pl-5'}
-                    >
-                      {bloco.itens.map((it) => (
-                        <li key={it}>
-                          <Inline t={it} />
-                        </li>
-                      ))}
-                    </Tag>
-                  )
-                }
-                if (bloco.tipo === 'tabela')
-                  return (
-                    <div key={i} className="overflow-x-auto">
-                      <table className="min-w-[40rem] border-collapse text-left text-sm">
-                        <thead>
-                          <tr>
-                            {bloco.cabecalho.map((c) => (
-                              <th key={c} scope="col" className="border-b border-paper/20 px-3 py-2 font-semibold text-paper">
-                                {c}
-                              </th>
-                            ))}
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {bloco.linhas.map((linha) => (
-                            <tr key={linha[0]} className="align-top">
-                              {linha.map((cel, j) =>
-                                j === 0 ? (
-                                  <th key={j} scope="row" className="border-b border-paper/10 px-3 py-2 font-semibold text-paper">
-                                    {cel}
-                                  </th>
-                                ) : (
-                                  <td key={j} className="border-b border-paper/10 px-3 py-2">
-                                    {cel}
-                                  </td>
-                                ),
-                              )}
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  )
-                if (bloco.tipo === 'nota')
-                  return (
-                    <p key={i} className="border-t border-paper/10 pt-5 text-sm italic text-mute">
-                      <Inline t={bloco.texto} />
-                    </p>
-                  )
-                if (bloco.tipo === 'cta')
-                  return (
-                    <p key={i} className="py-2">
-                      <Button href={bloco.href} size="lg">
-                        {bloco.texto}
-                      </Button>
-                    </p>
-                  )
-                return (
-                  <p key={i}>
-                    <Inline t={bloco.texto} />
-                  </p>
-                )
-              })
+              p.corpo && <BlocosRenderer blocos={p.corpo} />
             )}
           </div>
         </article>
