@@ -46,6 +46,8 @@ const FK = {
 } as const
 
 /** Funil (pipeline id) por origem — opcional; só aplica se a env estiver setada. */
+const AEO_GEO_PIPELINE = process.env.PIPEDRIVE_PIPELINE_AEO_GEO ?? process.env.PIPEDRIVE_PIPELINE_MATERIAIS
+
 const PIPELINE_ENV: Record<LeadSource, string | undefined> = {
   imersoes: process.env.PIPEDRIVE_PIPELINE_IMERSOES,
   servicos: process.env.PIPEDRIVE_PIPELINE_SERVICOS,
@@ -57,7 +59,10 @@ const PIPELINE_ENV: Record<LeadSource, string | undefined> = {
   diagnostico: process.env.PIPEDRIVE_PIPELINE_DIAGNOSTICO ?? process.env.PIPEDRIVE_PIPELINE_MATERIAIS,
   materiais: process.env.PIPEDRIVE_PIPELINE_MATERIAIS,
   contato: process.env.PIPEDRIVE_PIPELINE_SERVICOS,
-  'aeo-geo': process.env.PIPEDRIVE_PIPELINE_AEO_GEO ?? process.env.PIPEDRIVE_PIPELINE_MATERIAIS,
+  'aeo-geo': AEO_GEO_PIPELINE,
+  'aeo-geo-linkedin': AEO_GEO_PIPELINE,
+  'aeo-geo-instagram': AEO_GEO_PIPELINE,
+  'aeo-geo-blog': AEO_GEO_PIPELINE,
   'aeo-geo-premium':
     process.env.PIPEDRIVE_PIPELINE_AEO_GEO_PREMIUM ?? process.env.PIPEDRIVE_PIPELINE_AEO_GEO ?? process.env.PIPEDRIVE_PIPELINE_MATERIAIS,
 }
