@@ -139,6 +139,8 @@ function postMd(p: Post): MirrorPage {
                 ? b.itens.map((i, n) => `${n + 1}. ${i}`).join('\n')
                 : b.tipo === 'cta'
                   ? `[${b.texto}](${b.href})`
+                  : b.tipo === 'nota'
+                    ? `---\n\n*${b.texto}*`
                   : b.tipo === 'tabela'
                     ? [
                         `| ${b.cabecalho.join(' | ')} |`,
