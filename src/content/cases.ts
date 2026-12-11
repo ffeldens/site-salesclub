@@ -9,8 +9,6 @@ import type { Bloco } from '@/content/conteudo'
  * Regra editorial: o resultado da Soldiers Nutrition é do ELITE (mentoria e
  * comunidade). Nunca usar como prova de processo comercial, funil, pré-vendas
  * ou CRM.
- *
- * TODO(conteúdo): confirmar com Thiago o complemento do +166% da Vetlog (comparado a quê) antes de publicar esse número.
  */
 
 export type Case = {
@@ -117,10 +115,12 @@ const seedCases: Case[] = [
         'Os clientes maiores, depois de reativados, passaram para o atendimento de campo.',
       ] },
       { tipo: 'h2', texto: 'O resultado' },
-      { tipo: 'p', texto: 'O inside sales da Vetlog cresceu 98% no período de setembro a dezembro de 2024, na comparação com o mesmo período de 2023. A reativação de clientes perdidos e dormentes levou 4 meses.' },
+      { tipo: 'p', texto: 'O inside sales da Vetlog cresceu 98% de setembro a dezembro de 2024, na comparação com o mesmo período de 2023. Olhando só setembro, o crescimento foi de 166% sobre setembro de 2023. A reativação de clientes perdidos e dormentes levou 4 meses.' },
+      { tipo: 'p', texto: 'O projeto também trouxe 244 clientes novos. O inside sales opera com margem de contribuição de 24%, quase o dobro da margem da equipe externa. Os períodos de apuração dos 244 clientes novos e da margem não foram detalhados para esta publicação.' },
       { tipo: 'p', texto: 'Os dados de cobertura mensal da base depois do projeto não foram informados para esta publicação. Por isso, não afirmamos que a meta de 85% do fornecedor foi atingida.' },
     ],
     faq: [
+      { pergunta: 'Quais foram os resultados do inside sales da Vetlog?', resposta: 'O inside sales cresceu 98% de setembro a dezembro de 2024 sobre o mesmo período de 2023, e 166% em setembro de 2024 sobre setembro de 2023. O projeto trouxe 244 clientes novos, e o inside sales opera com margem de contribuição de 24%, quase o dobro da equipe externa. Os períodos dos 244 clientes e da margem não foram detalhados.' },
       { pergunta: 'Quanto tempo levou para reativar os clientes da Vetlog?', resposta: 'A reativação de clientes perdidos e dormentes levou 4 meses. O crescimento de 98% do inside sales compara setembro a dezembro de 2024 com o mesmo período de 2023.' },
       { pergunta: 'O que é a Matriz RFV usada no projeto?', resposta: 'É a matriz de segmentação da base de clientes que o Sales Club aplicou na Vetlog para separar clientes perdidos e dormentes e priorizar quem reativar. Os maiores foram passados para o atendimento de campo. Os critérios e pesos usados nesta matriz não foram detalhados para esta publicação.' },
       { pergunta: 'A Vetlog passou a cobrir os 85% de clientes que o fornecedor exigia?', resposta: 'Não temos esse dado e preferimos não estimar. O que está confirmado: antes do projeto, a Vetlog cobria apenas metade da base por mês, o principal fornecedor exigia 85%, e o inside sales cresceu 98% no período comparado. Para conhecer o serviço, veja a página da [Máquina de Vendas](/servicos/maquina-de-vendas).' },
