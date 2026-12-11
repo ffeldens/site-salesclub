@@ -13,6 +13,7 @@ import { FAQ } from '@/components/blocks/FAQ'
 import { YoutubeEmbed } from '@/components/YoutubeEmbed'
 import { CheckIcon, YoutubeIcon } from '@/components/ui/icons'
 import { getEmpresasElite } from '@/content/elite'
+import { Inline } from '@/components/RichText'
 import { getResultadosElite, getDepoimentosVideoElite } from '@/content/elite-membros'
 import { siteConfig } from '@/lib/site'
 
@@ -165,6 +166,9 @@ export default function ElitePage() {
             </Card>
           ))}
         </div>
+        <p className="prose-sc mt-8 max-w-3xl">
+          <Inline t="A Soldiers Nutrition, empresa de suplementação e alta performance de São Paulo, entrou no ELITE em momento de crescimento acelerado e usou as mentorias, as alianças com empresários da comunidade e a exposição nos canais do Sales Club. O crescimento foi de +1.990%, resultado do contexto ELITE, e não de um projeto de processo comercial. Leia o [case da Soldiers Nutrition](/cases/soldiers-nutrition)." />
+        </p>
       </Section>
 
       {/* Depoimentos em vídeo dos membros */}

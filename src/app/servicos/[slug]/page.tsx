@@ -16,6 +16,7 @@ import { FormLead } from '@/components/blocks/FormLead'
 import { BadgeDREG } from '@/components/BadgeDREG'
 import { ResultadoDREG } from '@/components/blocks/ResultadoDREG'
 import { DiagnosticoTool } from '@/components/blocks/DiagnosticoTool'
+import { Inline } from '@/components/RichText'
 import { getServico, getServicos } from '@/content/servicos'
 
 export function generateStaticParams() {
@@ -82,6 +83,11 @@ export default async function ServicoPage({ params }: { params: Promise<{ slug: 
           <AnswerBlock>{s.resumo}</AnswerBlock>
           <p className="prose-sc mt-8">{s.descricao}</p>
           {s.categoriaFrase && <p className="prose-sc mt-6 font-semibold text-paper-pure">{s.categoriaFrase}</p>}
+          {s.casesDestaque && (
+            <p className="prose-sc mt-6">
+              <Inline t={s.casesDestaque} />
+            </p>
+          )}
         </div>
       </Section>
 

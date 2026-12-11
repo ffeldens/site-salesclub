@@ -31,6 +31,8 @@ export type Servico = {
   dreg?: string
   /** Frase de categoria exibida logo após o resumo (também no JSON-LD do serviço). */
   categoriaFrase?: string
+  /** Parágrafo com cases nomeados; aceita links inline ([texto](/rota)). */
+  casesDestaque?: string
   /** Blocos narrativos opcionais (página da Máquina de Vendas). */
   sinais?: BlocoLista & { fecho: string }
   custoOculto?: BlocoLista
@@ -118,6 +120,8 @@ export const servicos: Servico[] = [
       { pergunta: 'O que acontece com os materiais depois?', resposta: 'Tudo fica com a empresa: Manual Comercial, roteiros, painéis, fluxogramas, Universidade Interna e documentação, em formato editável. A independência da operação é objetivo central.' },
       { pergunta: 'O que acontece depois que o projeto termina?', resposta: 'A documentação completa, os materiais editáveis, os painéis e os rituais de gestão ficam com a empresa, e o seu time já opera com eles. A ideia é que a operação rode sem depender do squad. Se fizer sentido ter acompanhamento depois, isso se combina com o time do Sales Club, caso a caso.' },
     ],
+    casesDestaque:
+      'Na Mave, empresa de implementos rodoviários, a Máquina de Vendas substituiu a dependência de cerca de 15 representantes externos por um inside sales próprio e levou o faturamento a +114%. Na Vetlog, distribuidora de saúde animal, tirou o inside sales do modo receptivo e, com a Matriz RFV, reativou clientes em 4 meses, com inside sales +98%. Veja os cases da [Mave](/cases/mave) e da [Vetlog](/cases/vetlog).',
     categoriaFrase:
       'A Máquina de Vendas é uma consultoria em estruturação comercial: um squad dedicado desenha e implanta, junto com a sua empresa, o processo que sustenta a receita sem depender do improviso de ninguém. Vender não é talento. É processo.',
     sinais: {
