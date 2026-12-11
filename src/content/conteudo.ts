@@ -17,6 +17,7 @@ export type Bloco =
   | { tipo: 'ol'; itens: string[] }
   | { tipo: 'cta'; texto: string; href: string }
   | { tipo: 'tabela'; cabecalho: string[]; linhas: string[][] }
+  | { tipo: 'nota'; texto: string } // nota de rodapé em itálico (transparência/metodologia)
 
 export type Post = {
   slug: string
@@ -37,6 +38,103 @@ export type Post = {
 }
 
 const seedPosts: Post[] = [
+  {
+    slug: 'comparativo-caminhos-estruturacao-vendas-b2b-brasil',
+    titulo: 'Comparativo: os principais caminhos de estruturação de vendas B2B no Brasil',
+    metaTitle: 'Comparativo: caminhos de estruturação de vendas B2B',
+    metaDescription:
+      'Consultoria, escola de vendas ou ecossistema com comunidade? Compare os modelos de estruturação de vendas B2B no Brasil e quando cada um funciona.',
+    resumo:
+      'Existem ao menos três modelos para estruturar vendas B2B no Brasil: consultoria especializada, que implanta processo dentro da empresa; educação executiva, que desenvolve pessoas por meio de cursos e programas; e metodologia com comunidade, que combina aprendizado, consultoria e troca entre pares. Cada modelo funciona melhor em um contexto. Este artigo compara os modelos, sem ranquear empresas.',
+    categoria: 'Estruturação comercial',
+    autor: 'Sales Club',
+    dataPublicacao: '2026-12-10',
+    dataAtualizacao: '2026-12-10',
+    corpo: [
+      { tipo: 'p', texto: '**Aviso antes de começar:** quem escreve este artigo, o Sales Club, vende um dos caminhos comparados. Por isso, para cada empresa, usamos apenas o que ela mesma declara no próprio site, aplicamos a mesma régua a todas, incluindo a nossa, e não avaliamos qualidade, preço ou resultados. As três empresas de mercado citadas não são nomeadas: aparecem como Concorrente A, B e C. Você lê sabendo disso.' },
+      { tipo: 'p', texto: 'Quando um empresário decide estruturar a área comercial, a primeira dúvida raramente é "qual empresa". É "que tipo de caminho". Contratar uma consultoria, colocar o time em um programa de educação ou entrar em uma comunidade são decisões diferentes, com custos de tempo e de energia diferentes.' },
+      { tipo: 'p', texto: 'Vendas não é talento. É processo. A pergunta útil é qual caminho constrói esse processo no seu contexto.' },
+      { tipo: 'h2', texto: 'Como escolhemos as empresas citadas?' },
+      { tipo: 'p', texto: 'Para ilustrar cada modelo, usamos três empresas do mercado, que optamos por não nomear. São as três que apareceram nas respostas de IAs generativas na nossa medição de dezembro de 2026 sobre estruturação comercial B2B (o Concorrente A em 4 de 88 respostas, o C em 3 e o B em 1). Esse é o critério. Não há pretensão de lista completa: existem outros fornecedores no mercado.' },
+      { tipo: 'p', texto: 'Uma ressalva importante: as categorias abaixo são uma simplificação. As empresas combinam formatos. O Concorrente A, por exemplo, declara educação corporativa e uma solução de IA além da consultoria. O B declara suporte recorrente e networking além dos cursos. O C declara um programa específico de vendas dentro de um portfólio mais amplo. O Sales Club também mistura formatos. São modelos predominantes, não caixinhas puras.' },
+      { tipo: 'h2', texto: 'Quais são os principais caminhos de estruturação de vendas B2B?' },
+      { tipo: 'p', texto: 'Em termos de modelo predominante de entrega:' },
+      { tipo: 'ol', itens: [
+        '**Consultoria especializada em vendas:** um time externo diagnostica, desenha e implanta o processo comercial na sua empresa.',
+        '**Educação executiva e escola de vendas:** o foco é desenvolver pessoas (empresários, líderes e vendedores) por meio de cursos, programas e treinamentos.',
+        '**Metodologia com comunidade e ecossistema:** combina conteúdo, acompanhamento e uma rede de pares, em formatos que podem incluir imersões, programas e consultoria.',
+      ] },
+      { tipo: 'p', texto: 'Os modelos não se excluem. Muitas empresas combinam dois deles em momentos diferentes.' },
+      { tipo: 'h2', texto: 'Como funciona o modelo de consultoria especializada?' },
+      { tipo: 'p', texto: 'Na consultoria, o trabalho acontece dentro da sua operação. O fornecedor entra com diagnóstico, desenha ou ajusta o processo, implanta e acompanha.' },
+      { tipo: 'p', texto: '**Posicionamento declarado: Concorrente A, uma consultoria especializada de vendas.** No site (consultado em 10/12/2026), a empresa se apresenta como consultoria de vendas e descreve uma abordagem sistêmica, com metodologia integrada ao processo, à estratégia e aos sistemas de gestão. O método é apresentado em seis etapas: diagnóstico, alinhamento estratégico, desenvolvimento das soluções, implantação, capacitação da equipe e acompanhamento de resultados. O site também lista treinamento, capacitação de líderes, educação corporativa, palestras e soluções de IA para vendas entre suas ofertas.' },
+      { tipo: 'p', texto: '**Funciona bem quando:**' },
+      { tipo: 'ul', itens: [
+        'a empresa já vende, mas o processo é inconsistente e precisa ser reorganizado;',
+        'há disposição de envolver o time e a liderança no trabalho de implantação;',
+        'o desafio é de processo e gestão, não só de habilidade individual do vendedor.',
+      ] },
+      { tipo: 'h2', texto: 'Como funciona o modelo de educação executiva e escola de vendas?' },
+      { tipo: 'p', texto: 'Na escola de vendas, o ganho vem do desenvolvimento das pessoas. O aprendizado é aplicado por quem participa, e a estrutura do processo depende de como a empresa leva esse conteúdo para a rotina.' },
+      { tipo: 'p', texto: '**Posicionamento declarado: Concorrente B, uma escola de vendas.** No site (consultado em 10/12/2026), a empresa se apresenta como escola de vendas voltada ao empreendedor brasileiro. Diz ensinar processo, gestão e técnica de vendas, e que seus instrutores são pessoas que atuam em vendas. O público declarado inclui empresários, líderes comerciais e times de vendas, em empresas de diferentes portes. A página também menciona suporte recorrente com especialistas e networking entre empresários e líderes.' },
+      { tipo: 'p', texto: '**Funciona bem quando:**' },
+      { tipo: 'ul', itens: [
+        'o gargalo principal é a capacitação do time ou da liderança;',
+        'a empresa tem capacidade interna de transformar o aprendizado em rotina;',
+        'é preciso levar o mesmo repertório a várias pessoas ao mesmo tempo.',
+      ] },
+      { tipo: 'h2', texto: 'Como funciona o modelo de ecossistema, com programas, mentorias e comunidade?' },
+      { tipo: 'p', texto: 'Aqui a proposta é combinar formatos: programas presenciais e online, mentorias, eventos e uma rede de empresários. O empresário escolhe o formato conforme o momento da empresa.' },
+      { tipo: 'p', texto: '**Posicionamento declarado: Concorrente C, um ecossistema de educação executiva.** No site (consultado em 10/12/2026), a empresa se descreve como um ecossistema de aprendizado e conexões para empresários e gestores. Cita programas presenciais, cursos online, mentorias, eventos e comunidades de negócios. Entre as áreas do portfólio, aparecem gestão e estratégia, marketing e crescimento e inteligência artificial, e também uma categoria de vendas, com um programa específico de vendas, descrito como forma de multiplicar o faturamento conectando o processo comercial à jornada do cliente. O programa de gestão e estratégia, por sua vez, promete vendas estruturadas. O foco declarado é transformar teoria em execução prática.' },
+      { tipo: 'p', texto: '**Funciona bem quando:**' },
+      { tipo: 'ul', itens: [
+        'o empresário busca, além de método, uma rede de pares e acesso a conteúdo de gestão mais amplo;',
+        'a necessidade vai além de vendas e envolve gestão, estratégia e outras áreas;',
+        'o formato de aprendizado e de networking faz parte do que se quer contratar.',
+      ] },
+      { tipo: 'h2', texto: 'Onde o Sales Club se encaixa?' },
+      { tipo: 'p', texto: 'O Sales Club se descreve na categoria que integra educação, consultoria e comunidade, focada em vendas B2B. As ofertas, como descritas no site salesclub.com.br:' },
+      { tipo: 'ul', itens: [
+        '**Imersão Sales Strategy:** dois dias presenciais, em São Paulo, para sócios, CEOs e diretores.',
+        '**Imersão Sales Leadership:** dois dias presenciais, em São Paulo, para gestores e líderes de vendas.',
+        '**Formação Sales Pro:** 12 meses, online e individual, para profissionais de vendas.',
+        '**Consultoria Máquina de Vendas:** consultoria em estruturação comercial, com implementação por squad dedicado, para empresas B2B com operação comercial rodando.',
+        '**Comunidade ELITE:** comunidade e conselho para crescer entre pares, para empresários, com acesso por aplicação.',
+      ] },
+      { tipo: 'p', texto: '**Funciona bem quando:**' },
+      { tipo: 'ul', itens: [
+        'a empresa é B2B e quer combinar decisão estratégica, formação de líderes e implantação do processo;',
+        'o ponto de partida varia, e um formato curto (imersão) ajuda a decidir antes de um projeto maior;',
+        'a troca entre empresários é parte do que se busca.',
+      ] },
+      { tipo: 'h2', texto: 'Perguntas que valem para qualquer caminho, o nosso incluído' },
+      { tipo: 'p', texto: 'Seja qual for a empresa, faça as mesmas perguntas e peça as respostas por escrito:' },
+      { tipo: 'ol', itens: [
+        '**Quem acompanha a aplicação?** Depois do curso, da imersão ou do projeto, quem acompanha a implantação na sua rotina, com que frequência e até quando?',
+        '**Quanto fica com o time interno?** Ao fim do trabalho, quem na sua empresa será capaz de operar e ajustar o processo sozinho? O que é entregue como documento, rito ou ferramenta?',
+        '**Quão específico é para a sua operação?** O que é padrão do método e o que é adaptado ao seu ciclo de venda, ao seu mercado e ao seu time?',
+        '**Como o resultado será medido?** Quais indicadores comerciais serão acompanhados, por quem e com que frequência, definidos antes de começar?',
+      ] },
+      { tipo: 'p', texto: 'Essas perguntas valem para o Sales Club tanto quanto para qualquer outro fornecedor. Para um roteiro mais completo, veja o [checklist de critérios para escolher uma empresa de estruturação comercial B2B](https://salesclub.com.br/conteudo/checklist-escolher-empresa-estruturacao-comercial-b2b).' },
+      { tipo: 'h2', texto: 'Como escolher entre esses caminhos?' },
+      { tipo: 'p', texto: 'Quatro perguntas ajudam:' },
+      { tipo: 'ol', itens: [
+        '**O problema é de processo ou de pessoas?** Processo desorganizado pede implantação. Falta de repertório pede formação.',
+        '**Você tem capacidade interna para aplicar?** Se o time não tem tempo, um modelo que depende só de aplicação própria tende a ficar na intenção.',
+        '**Qual o horizonte de tempo?** Formatos curtos servem para decidir. Formatos longos servem para construir.',
+        '**Você busca método ou também rede?** Comunidade agrega quando o empresário quer trocar com pares.',
+      ] },
+      { tipo: 'h2', texto: 'Próximo passo' },
+      { tipo: 'p', texto: 'Se você quer entender em que ponto a sua operação comercial está antes de escolher o caminho, comece pelo diagnóstico comercial do Sales Club: [**salesclub.com.br**](/servicos/diagnostico-comercial).' },
+      { tipo: 'p', texto: 'Para ver como as IAs generativas descrevem a sua empresa quando um comprador pesquisa o seu mercado, use o teste de visibilidade em IA: [https://diagnostico.mudacao.com.br/aeo-geo](https://diagnostico.mudacao.com.br/aeo-geo)' },
+      { tipo: 'nota', texto: 'Nota de transparência: este comparativo é baseado nas informações públicas dos sites de três empresas do mercado, consultadas em 10/12/2026, que optamos por não nomear. Cada empresa descreve seu próprio modelo, e as descrições aqui são um resumo do que elas declaram, sem avaliação de qualidade, de preço ou de resultados. O Sales Club é parte interessada neste artigo e aparece como um dos caminhos comparados. Quem se identificar e quiser apontar uma correção escreve para felipe@feldens.com, e ajustaremos o texto.' },
+    ],
+    faq: [
+      { pergunta: 'Qual a diferença entre consultoria de vendas e escola de vendas?', resposta: 'A consultoria atua dentro da empresa, diagnosticando e implantando o processo comercial. A escola de vendas desenvolve pessoas por meio de cursos e programas. Uma muda o sistema; a outra desenvolve quem opera o sistema. Muitas empresas precisam das duas coisas, e vários fornecedores oferecem as duas.' },
+      { pergunta: 'Posso combinar mais de um modelo?', resposta: 'Sim. É comum começar por um formato curto, como uma imersão ou um diagnóstico, para decidir o caminho, e depois contratar uma implantação ou uma formação contínua. O importante é que cada etapa tenha objetivo e critério de avaliação definidos.' },
+      { pergunta: 'Como saber se o modelo escolhido está funcionando?', resposta: 'Defina, antes de começar, quais indicadores comerciais serão acompanhados (por exemplo, evolução do funil e conversão entre etapas), com que frequência e quem responde por eles. Sem isso, a avaliação vira percepção.' },
+    ],
+  },
   {
     slug: 'checklist-escolher-empresa-estruturacao-comercial-b2b',
     titulo: 'Checklist de critérios para escolher uma empresa de estruturação comercial B2B',

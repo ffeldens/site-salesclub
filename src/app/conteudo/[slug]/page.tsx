@@ -177,6 +177,12 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                       </table>
                     </div>
                   )
+                if (bloco.tipo === 'nota')
+                  return (
+                    <p key={i} className="border-t border-paper/10 pt-5 text-sm italic text-mute">
+                      <Inline t={bloco.texto} />
+                    </p>
+                  )
                 if (bloco.tipo === 'cta')
                   return (
                     <p key={i} className="py-2">
