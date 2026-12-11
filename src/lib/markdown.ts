@@ -12,7 +12,9 @@ import { getUniversidadeSC } from '@/content/universidade-sc'
 import { dregEtapas, dregMapa, referenciasMetodo } from '@/content/metodo'
 import { getSalesClubPeloBrasil } from '@/content/eventos'
 import { getPosts } from '@/content/conteudo'
-import type { Post } from '@/content/conteudo'
+import type { Bloco, Post } from '@/content/conteudo'
+import { getCases } from '@/content/cases'
+import type { Case } from '@/content/cases'
 import { getVideoDepoimentos } from '@/content/depoimentos-video'
 import { getResultadosElite } from '@/content/elite-membros'
 import { getEmpresasElite } from '@/content/elite'
@@ -94,6 +96,7 @@ function servicoMd(s: Servico): MirrorPage {
     s.descricao,
   ]
   if (s.categoriaFrase) parts.push(s.categoriaFrase)
+  if (s.casesDestaque) parts.push(s.casesDestaque.replace(/\]\((\/[^)]*)\)/g, `](${SITE}$1)`))
   const lista = (b: { titulo: string; abertura: string; itens: { titulo: string; texto: string }[] }) =>
     `## ${b.titulo}\n\n${b.abertura}\n\n${b.itens.map((i) => `- **${i.titulo}** ${i.texto}`).join('\n')}`
   if (s.sinais) parts.push(`${lista(s.sinais)}\n\n${s.sinais.fecho}`)
@@ -124,23 +127,21 @@ function servicoMd(s: Servico): MirrorPage {
   return page(`/servicos/${s.slug}`, `${s.titulo} · ${siteConfig.name}`, s.resumo, parts.join('\n\n'))
 }
 
-function postMd(p: Post): MirrorPage {
-  let corpo = ''
-  if (p.corpo?.length) {
-    corpo = p.corpo
-      .map((b) =>
-        b.tipo === 'h2'
-          ? `## ${b.texto}`
-          : b.tipo === 'h3'
-            ? `### ${b.texto}`
-            : b.tipo === 'ul'
-              ? bullets(b.itens)
-              : b.tipo === 'ol'
-                ? b.itens.map((i, n) => `${n + (b.inicio ?? 1)}. ${i}`).join('\n')
-                : b.tipo === 'cta'
-                  ? `[${b.texto}](${b.href})`
-                  : b.tipo === 'nota'
-                    ? `---\n\n*${b.texto}*`
+function blocosMd(corpo: Bloco[]): string {
+  return corpo
+    .map((b) =>
+      b.tipo === 'h2'
+        ? `## ${b.texto}`
+        : b.tipo === 'h3'
+          ? `### ${b.texto}`
+          : b.tipo === 'ul'
+            ? bullets(b.itens)
+            : b.tipo === 'ol'
+              ? b.itens.map((i, n) => `${n + (b.inicio ?? 1)}. ${i}`).join('\n')
+              : b.tipo === 'cta'
+                ? `[${b.texto}](${b.href})`
+                : b.tipo === 'nota'
+                  ? `---\n\n*${b.texto}*`
                   : b.tipo === 'tabela'
                     ? [
                         `| ${b.cabecalho.join(' | ')} |`,
@@ -148,8 +149,25 @@ function postMd(p: Post): MirrorPage {
                         ...b.linhas.map((l) => `| ${l.join(' | ')} |`),
                       ].join('\n')
                     : b.texto,
-      )
-      .join('\n\n')
+    )
+    .join('\n\n')
+}
+
+function caseMd(c: Case): MirrorPage {
+  const body = [
+    `# ${c.titulo}`,
+    `Publicado em ${c.dataPublicacao} · Atualizado em ${c.dataAtualizacao} · Programa: ${c.programa} · Setor: ${c.setor} · Região: ${c.regiao}`,
+    c.resumo,
+    blocosMd(c.corpo),
+    `## Perguntas frequentes\n\n${faqMd(c.faq)}`,
+  ].join('\n\n')
+  return page(`/cases/${c.slug}`, `${c.titulo} · ${siteConfig.name}`, c.metaDescription, body)
+}
+
+function postMd(p: Post): MirrorPage {
+  let corpo = ''
+  if (p.corpo?.length) {
+    corpo = blocosMd(p.corpo)
   } else if (p.body?.length) {
     // Portable text do Sanity: só texto dos blocos (títulos e parágrafos).
     corpo = (p.body as unknown as { _type: string; style?: string; children?: { text?: string }[] }[])
@@ -366,7 +384,8 @@ export async function getMirrorPages(): Promise<MirrorPage[]> {
     ),
   )
 
-  // Cases (depoimentos em vídeo)
+  // Cases nomeados + depoimentos em vídeo
+  const casesNomeados = await getCases()
   const cases = await meta(() => import('@/app/cases/page'))
   pages.push(
     page(
@@ -376,11 +395,15 @@ export async function getMirrorPages(): Promise<MirrorPage[]> {
       [
         '# Cases e depoimentos',
         cases.description,
-        getVideoDepoimentos()
+        `## Cases de clientes\n\n${casesNomeados
+          .map((c) => `- [${c.empresa}](${SITE}/cases/${c.slug}) (${c.setor}, ${c.programa}): ${c.resumo}`)
+          .join('\n')}`,
+        `## Depoimentos em vídeo\n\n${getVideoDepoimentos()
           .map((d) => `- **${d.empresa}**${d.segmento ? ` (${d.segmento})` : ''}${d.quote ? `: ${d.quote}` : ''}${d.pessoa ? ` (${d.pessoa})` : ''}`)
-          .join('\n'),
+          .join('\n')}`,
       ].join('\n\n'),
     ),
+    ...casesNomeados.map(caseMd),
   )
 
   // ELITE
@@ -396,6 +419,7 @@ export async function getMirrorPages(): Promise<MirrorPage[]> {
         `## Resultados relatados por membros\n\n${getResultadosElite()
           .map((r) => `- ${r.empresa}: ${r.destaque} ${r.contexto}`)
           .join('\n')}`,
+        'A Soldiers Nutrition, empresa de suplementação e alta performance de São Paulo, entrou no ELITE em momento de crescimento acelerado e usou as mentorias, as alianças com empresários da comunidade e a exposição nos canais do Sales Club. O crescimento foi de +1.990%, resultado do contexto ELITE, e não de um projeto de processo comercial. Leia o [case da Soldiers Nutrition](' + SITE + '/cases/soldiers-nutrition).',
         `## Empresas na comunidade\n\n${getEmpresasElite()
           .map((e) => e.nome)
           .join(', ')}`,
