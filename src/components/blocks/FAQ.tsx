@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Section, SectionHeading } from '@/components/ui/Section'
 import { ChevronDownIcon } from '@/components/ui/icons'
 import { cn } from '@/lib/cn'
+import { Inline, plainInline } from '@/components/RichText'
 import type { Faq } from '@/lib/content'
 
 export type FAQProps = {
@@ -27,7 +28,7 @@ export function FAQ({ eyebrow = 'Dúvidas', title = 'Perguntas frequentes', item
     mainEntity: items.map((item) => ({
       '@type': 'Question',
       name: item.pergunta,
-      acceptedAnswer: { '@type': 'Answer', text: item.resposta },
+      acceptedAnswer: { '@type': 'Answer', text: plainInline(item.resposta) },
     })),
   }
 
@@ -59,7 +60,9 @@ export function FAQ({ eyebrow = 'Dúvidas', title = 'Perguntas frequentes', item
               </button>
               {/* resposta sempre no DOM (SEO/GEO), apenas oculta visualmente */}
               <div className={cn('overflow-hidden text-paper/70 transition-all', isOpen ? 'max-h-96 pb-5' : 'max-h-0')}>
-                <p className="text-sm leading-relaxed">{item.resposta}</p>
+                <p className="text-sm leading-relaxed">
+                  <Inline t={item.resposta} />
+                </p>
               </div>
             </div>
           )
