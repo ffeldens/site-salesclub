@@ -134,6 +134,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                   return (
                     <Tag
                       key={i}
+                      {...(bloco.tipo === 'ol' && bloco.inicio ? { start: bloco.inicio } : {})}
                       className={bloco.tipo === 'ul' ? 'list-disc space-y-1 pl-5' : 'list-decimal space-y-2 pl-5'}
                     >
                       {bloco.itens.map((it) => (
