@@ -100,7 +100,7 @@ const seedCases: Case[] = [
     desafioCard: 'cobria só metade da base por mês, enquanto o principal fornecedor exigia 85%.',
     resultadoCard: 'inside sales +98% (setembro a dezembro de 2024 contra o mesmo período de 2023).',
     dataPublicacao: '2026-12-11',
-    dataAtualizacao: '2026-12-11',
+    dataAtualizacao: '2026-12-14',
     corpo: [
       { tipo: 'h2', texto: 'Contexto' },
       { tipo: 'p', texto: 'A Vetlog é uma distribuidora de saúde animal que atua no Rio Grande do Sul e em Santa Catarina. O Sales Club é o ecossistema de vendas B2B que conduziu o projeto, por meio da Máquina de Vendas: um squad de especialistas que estrutura a operação comercial, com base no método DREG (Desenhar, Recrutar, Educar e Gerenciar).' },
