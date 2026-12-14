@@ -73,6 +73,12 @@ export const LEAD_SOURCES = [
   'aeo-geo-linkedin',
   'aeo-geo-instagram',
   'aeo-geo-blog',
+  'aeo-geo-whatsapp',
+  'aeo-geo-email',
+  // Canais inferidos pelo referrer (sem UTM no link).
+  'aeo-geo-facebook',
+  'aeo-geo-x',
+  'aeo-geo-google-organico',
 ] as const
 
 export type LeadSource = (typeof LEAD_SOURCES)[number]

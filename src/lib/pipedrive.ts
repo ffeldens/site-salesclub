@@ -63,6 +63,11 @@ const PIPELINE_ENV: Record<LeadSource, string | undefined> = {
   'aeo-geo-linkedin': AEO_GEO_PIPELINE,
   'aeo-geo-instagram': AEO_GEO_PIPELINE,
   'aeo-geo-blog': AEO_GEO_PIPELINE,
+  'aeo-geo-whatsapp': AEO_GEO_PIPELINE,
+  'aeo-geo-email': AEO_GEO_PIPELINE,
+  'aeo-geo-facebook': AEO_GEO_PIPELINE,
+  'aeo-geo-x': AEO_GEO_PIPELINE,
+  'aeo-geo-google-organico': AEO_GEO_PIPELINE,
   'aeo-geo-premium':
     process.env.PIPEDRIVE_PIPELINE_AEO_GEO_PREMIUM ?? process.env.PIPEDRIVE_PIPELINE_AEO_GEO ?? process.env.PIPEDRIVE_PIPELINE_MATERIAIS,
 }
