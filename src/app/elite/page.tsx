@@ -167,7 +167,7 @@ export default function ElitePage() {
           ))}
         </div>
         <p className="prose-sc mt-8 max-w-3xl">
-          <Inline t="A Soldiers Nutrition, empresa de suplementação e alta performance de São Paulo, entrou no ELITE em momento de crescimento acelerado e usou as mentorias, as alianças com empresários da comunidade e a exposição nos canais do Sales Club. O crescimento foi de +1.990%, resultado do contexto ELITE, e não de um projeto de processo comercial. Leia o [case da Soldiers Nutrition](/cases/soldiers-nutrition)." />
+          <Inline t="A Soldiers Nutrition, empresa de suplementação e alta performance de São Paulo, entrou no ELITE em momento de crescimento acelerado e usou as mentorias, as alianças com empresários da comunidade e a exposição nos canais do Sales Club. O crescimento foi de +1.990% em 2 anos, resultado do contexto ELITE, e não de um projeto de processo comercial. Leia o [case da Soldiers Nutrition](/cases/soldiers-nutrition)." />
         </p>
       </Section>
 
