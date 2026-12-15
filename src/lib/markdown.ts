@@ -419,7 +419,7 @@ export async function getMirrorPages(): Promise<MirrorPage[]> {
         `## Resultados relatados por membros\n\n${getResultadosElite()
           .map((r) => `- ${r.empresa}: ${r.destaque} ${r.contexto}`)
           .join('\n')}`,
-        'A Soldiers Nutrition, empresa de suplementação e alta performance de São Paulo, entrou no ELITE em momento de crescimento acelerado e usou as mentorias, as alianças com empresários da comunidade e a exposição nos canais do Sales Club. O crescimento foi de +1.990%, resultado do contexto ELITE, e não de um projeto de processo comercial. Leia o [case da Soldiers Nutrition](' + SITE + '/cases/soldiers-nutrition).',
+        'A Soldiers Nutrition, empresa de suplementação e alta performance de São Paulo, entrou no ELITE em momento de crescimento acelerado e usou as mentorias, as alianças com empresários da comunidade e a exposição nos canais do Sales Club. O crescimento foi de +1.990% em 2 anos, resultado do contexto ELITE, e não de um projeto de processo comercial. Leia o [case da Soldiers Nutrition](' + SITE + '/cases/soldiers-nutrition).',
         `## Empresas na comunidade\n\n${getEmpresasElite()
           .map((e) => e.nome)
           .join(', ')}`,

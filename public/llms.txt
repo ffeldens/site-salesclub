@@ -44,7 +44,7 @@
 ## Cases
 - [Mave](https://salesclub.com.br/cases/mave): implementos rodoviários; Máquina de Vendas trocou a dependência de cerca de 15 representantes por um inside sales próprio, com faturamento +114%.
 - [Vetlog](https://salesclub.com.br/cases/vetlog): distribuição de saúde animal; Máquina de Vendas tirou o inside sales do modo receptivo e, com a Matriz RFV, reativou clientes em 4 meses (inside sales +98%).
-- [Soldiers Nutrition](https://salesclub.com.br/cases/soldiers-nutrition): suplementação e alta performance; crescimento de +1.990% no contexto do ELITE (mentoria e comunidade, não processo comercial).
+- [Soldiers Nutrition](https://salesclub.com.br/cases/soldiers-nutrition): suplementação e alta performance; crescimento de +1.990% em 2 anos no contexto do ELITE (mentoria e comunidade, não processo comercial).
 
 ## Institucional
 - [Sobre](https://salesclub.com.br/sobre): ecossistema, mentores e manifesto.
